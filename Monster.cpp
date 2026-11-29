@@ -27,7 +27,8 @@ enum Monster_State
 {
 	MOVE,
 	ATTACK,
-	DIE
+	DIE,
+	HIT
 };
 
 struct Monster_spawn
@@ -200,7 +201,7 @@ void Monster_Golam::MoveState(float dt, Player& player) {
 	else {
 		pos.x -= speed*dt;
 	}
-	if (player.Return_Pos().x <= pos.x + attack_range ||
+	if (player.Return_Pos().x <= pos.x + attack_range &&
 		player.Return_Pos().x >= pos.x - attack_range) {
 		m_state = ATTACK;
 		attack_timer = attack_coolTime / 2;//선 공격 쿨타임
@@ -230,7 +231,7 @@ void Monster_Golam::Attack_State(float dt, Player& player) {
 		Attack_Player(dt,player);
 		return;
 	}
-	attack_timer += GetFrameTime();
+	attack_timer += dt;
 }
 //주금
 void Monster_Golam::Die_State(float dt, Player& player) {
@@ -250,7 +251,7 @@ void Monster_Golam::Die_State(float dt, Player& player) {
 
 void Monster_Golam::Attack_Player(float dt, Player& player) {
 	player.Get_Damage(atk);
-	std::cout << "Monster Attack Player" << std::endl;
+	//std::cout << "Monster Attack Player" << std::endl;
 	return;
 	//std::cout << "Try Attack" << std::endl;
 }
@@ -268,8 +269,6 @@ void Monster_Golam::Draw_anime(float dt) {
 	if (m_state== ATTACK) {
 		//anime_rotate = 0;
 		anime_timer = 0;
-
-
 	}
 	else {
 		if (anime_timer < 0.4) {
@@ -393,6 +392,9 @@ void Monster_Wizard::Attack_State(float dt, Player& player) {
 	if (player.Return_Pos().x > pos.x + attack_range ||
 		player.Return_Pos().x < pos.x - attack_range) {
 		m_state = MOVE;
+		anime_cut = idle_img;
+		size = { anime_cut.width * zoom, anime_cut.height * zoom };
+		anime_size = size;
 		return;
 	}
 	if (attack_timer >= attack_coolTime) {
@@ -413,13 +415,13 @@ void Monster_Wizard::Die_State(float dt,Player& player) {
 void Monster_Wizard::Attack_Player(float dt, Player& player) {
 	monster_spawn.push_back(Monster_spawn(FISH, pos, m_direc));
 
-	std::cout << "Monster Attack Player Get Fish " << std::endl;
+	//std::cout << "Monster Attack Player Get Fish " << std::endl;
 	return;
 	//std::cout << "Try Attack" << std::endl;
 }
 
 Rectangle Monster_Wizard::Return_Rect() {
-	return { pos.x-size.x/2, pos.y -size.y, size.x, size.y };
+	return { pos.x-size.x/2, pos.y -size.y, size.x- 50, size.y };
 }
 
 void Monster_Wizard::Draw_anime(float dt) {
@@ -552,7 +554,7 @@ void Monster_Fish::Attack_State(float dt, Player& player) {
 	if (m_state != ATTACK) {
 		return;
 	}	
-	std::cout << "Monster Attack Player Fish s" << std::endl;
+	//std::cout << "Monster Attack Player Fish s" << std::endl;
 	//std::cout << "Monster Attack Player Fish sadafda" << std::endl;
 	if (m_direc == RIGHT) {
 		pos.x += speed*dt;
@@ -735,7 +737,7 @@ void Monster_Dog::Draw_anime(float dt) {
 		anime_rotate, WHITE);
 
 	if (Get_Draw_Collider()) {
-		std::cout << "Draw_Collider player" << std::endl;
+		//std::cout << "Draw_Collider player" << std::endl;
 		DrawRectangleLinesEx(
 			{
 				pos.x - anime_size.x / 2,
