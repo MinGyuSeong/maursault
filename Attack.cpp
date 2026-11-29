@@ -139,20 +139,31 @@ void Base_Attack::Attack_collision(Player& player) {}
 
 #pragma region PUSH
 void Push_Attack::Attack_Before(Player& player) {
-	DrawRectangle(player.Return_Pos().x, player.Return_Pos().y,
-		100, 500,BLACK
+	//std::cout << "sss  "<< player.Return_Pos().x<<"::" << player.Return_Pos().y << std::endl;
+	int dir = 0;
+	if (player.Return_Direc()==RIGHT) {
+		dir = 300;
+	}
+	
+	DrawRectangleLinesEx(
+		{player.Return_Pos().x-dir, player.Return_Pos().y - 200,
+		(float)300, (float)100}
+		,5, RED
 	);
 }
 
 void Push_Attack::Attack_(Player& player) {
-	DrawRectangle(player.Return_Pos().x, player.Return_Pos().y + 50,
-		100, 50, BLACK
-	);
-}
+	int dir = 1;
+	if (player.Return_Direc() == RIGHT) {
+		dir = -1;
+	}
 
-void Push_Attack::Attack_collision(Player& player) {
-	
+	bullets.push_back(new Bullet_Push({ player.Return_Pos().x, player.Return_Pos().y - 300 }
+	, { (float)dir, 0 }));
 }
+//{ player.Return_Pos().x, player.Return_Pos().y }
+//{ dir, 0 }
+void Push_Attack::Attack_collision(Player& player) {}
 #pragma endregion
 
 //충돌 체크 

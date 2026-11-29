@@ -44,7 +44,10 @@ int main()
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        DrawRectangle(0, WINDOW_HEIGHT / 3 * 2+10, WINDOW_WIDTH, WINDOW_HEIGHT / 5 * 4, BLACK);
+
+        //DrawRectangle(0, WINDOW_HEIGHT / 3 * 2+10, WINDOW_WIDTH, WINDOW_HEIGHT / 5 * 4, BLACK);
+
+
         player.Draw(dt);
         player.Update(dt);//플레이어
 
@@ -64,6 +67,7 @@ int main()
         update_bullets(dt);//총알
         
         EndDrawing();
+
         if (IsKeyPressed(KEY_F1)) {
             std::cout << "Draw_Collider" << Get_Draw_Collider() << std::endl;
             change_collider();

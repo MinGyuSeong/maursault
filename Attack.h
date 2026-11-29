@@ -21,7 +21,7 @@ public:
 	virtual void Attack_collision(Player& player);//만들어 놓고 안씀 왜만들었지?
 	
 	void update(Player& player);
-	void draw();//만들어 놓고 안씀 쓸데가 없음
+	void draw();//만들어 놓고 안씀 
 };
 ///////////////
 class Base_Attack : public Attack {
@@ -29,6 +29,7 @@ public:
 	Base_Attack(){}
 	~Base_Attack(){}
 private:
+
 public:
 	virtual void Attack_Before(Player& player) override;
 	virtual void Attack_(Player& player) override;
@@ -40,6 +41,7 @@ public:
 	Push_Attack() {}
 	~Push_Attack() {}
 private:
+
 public:
 	virtual void Attack_Before(Player& player) override;
 	virtual void Attack_(Player& player) override;

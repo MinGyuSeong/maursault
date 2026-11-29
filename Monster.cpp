@@ -56,12 +56,10 @@ void Monster::Get_Force(Vector2 add_force) {
 void Monster::Update_Force(float dt) {
 	if ((abs(get_force.x) < 3 && abs(get_force.y) < 3)) {
 		get_force.x = 0;
-		get_force.y = 0;
 		return;
 	}
 
 	pos.x += get_force.x *dt;
-	pos.y += get_force.y *dt;
 
 	if (get_force.x > 0) {
 		get_force.x -= get_force.x / 100;
@@ -69,14 +67,6 @@ void Monster::Update_Force(float dt) {
 	else
 	{
 		get_force.x += get_force.x / 100;
-	}
-
-	if (get_force.y > 0) {
-		get_force.y -= get_force.y / 100;
-	}
-	else
-	{
-		get_force.y += get_force.y / 100;
 	}
 }
 
@@ -306,7 +296,6 @@ void Monster_Golam::Draw_anime(float dt) {
 		anime_rotate, WHITE);
 
 	if (Get_Draw_Collider()) {
-		std::cout << "Draw_Collider player" << std::endl;
 		DrawRectangleLinesEx(
 			{
 				pos.x - anime_size.x / 2,
@@ -486,7 +475,6 @@ void Monster_Wizard::Draw_anime(float dt) {
 		anime_rotate, WHITE);
 
 	if (Get_Draw_Collider()) {
-		//std::cout << "Draw_Collider player" << std::endl;
 		DrawRectangleLinesEx(
 			{
 				pos.x - anime_size.x / 2,
@@ -724,7 +712,6 @@ void Monster_Dog::Draw_anime(float dt) {
 		if (anime_timer > 0.75 && anime_timer < 0.8) {
 			anime_size.y -= 100 * dt;
 		}
-
 	}
 #pragma endregion
 
@@ -737,7 +724,6 @@ void Monster_Dog::Draw_anime(float dt) {
 		anime_rotate, WHITE);
 
 	if (Get_Draw_Collider()) {
-		//std::cout << "Draw_Collider player" << std::endl;
 		DrawRectangleLinesEx(
 			{
 				pos.x - anime_size.x / 2,

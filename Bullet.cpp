@@ -35,8 +35,8 @@ void Bullet::Update(float dt) {
 	}//몬스터와 충돌시 쿨타임을 줌
 }
 void Bullet::Draw(float dt) {
-	
-	DrawRectangle(pos.x, pos.y, size.x, size.y, BLACK);
+	//DrawRectangle(pos.x, pos.y, size.x, size.y, BLACK);
+	draw_bullet(dt);
 }
 
 Vector2_double Bullet::Unit_Vector(Vector2& direction) {
@@ -53,8 +53,7 @@ Bullet_Mortar::Bullet_Mortar(Vector2 pos, Vector2 direction):
 	this->speed_y = 20;
 	this->gravity = 2;
 	this->direction = direction;
-	this->size_x = 20;
-	this->size_y = 20;
+	this->size = { 10,10 };
 }
 
 Bullet_Mortar::~Bullet_Mortar() {
@@ -84,7 +83,7 @@ void Bullet_Mortar::collision(Monster& monster) {
 
 	//checkcol.insert({&monster, 10.0f});
 
-	Rectangle bullet_rect = { pos.x, pos.y, (float)size_x, (float)size_y };
+	Rectangle bullet_rect = { pos.x, pos.y, (float)size.x, (float)size.y };
 	Rectangle monster_rect = monster.Return_Rect();
 
 	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
@@ -101,7 +100,7 @@ void Bullet_Mortar::collision(Monster& monster) {
 }
 
 void Bullet_Mortar::draw_bullet(float dt) {
-	DrawRectangle(pos.x, pos.y, 10, 10, RED);
+	DrawRectangle(pos.x, pos.y, size.x, size.y, BLACK);
 }
 
 #pragma endregion
@@ -110,24 +109,29 @@ void Bullet_Mortar::draw_bullet(float dt) {
 Bullet_Push::Bullet_Push(Vector2 pos, Vector2 direction) 
 	:Bullet(pos,direction){
 	this->atk = 1;
-
+	this-> size = {300,200};
+	this->cool = 0;
 }
 
 void Bullet_Push::Move(float dt) {
-	cool += dt;
-
-	DrawRectangle(100,100,100,100,BLACK);
-
-	if (cool>0.5) {
-		pos.y = 10000;
+	if (cool > 0.5f) {
+		return;
 	}
+
+	DrawRectangle(100, 100, 100, 100, BLACK);
+	cool += dt;
 }
 
 void Bullet_Push::collision(Monster& monster) {
-	Rectangle bullet_rect = { pos.x, pos.y, (float)size_x, (float)size_y };
+	if (cool > 0.5f) {
+		return;
+	}
+	Rectangle bullet_rect = { pos.x, pos.y, 
+		(float)size.x, (float)size.y };
 	Rectangle monster_rect = monster.Return_Rect();
 
 	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
+		std::cout << "aa";
 		if (checkcol.find(&monster) != checkcol.end())
 		{
 			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
@@ -135,14 +139,19 @@ void Bullet_Push::collision(Monster& monster) {
 		}
 
 		checkcol.insert({ &monster, 0.1f });
-		monster.Get_Force({ 300,50 });
+		monster.Get_Force({ 800,50 });
 		monster.Get_Damage(atk);
-		std::cout << "Bullet Attack Monster" << std::endl;
+		std::cout << "Bullet PUSH Attack Monster" << std::endl;
 	}
 }
 
 void Bullet_Push::draw_bullet(float dt) {
-	DrawRectangle(pos.x,pos.y,100,10,RED);
+	if (cool > 0.5f) {
+		return;
+	}
+	//std::cout << "aa" << std::endl;
+	DrawRectangle(pos.x, pos.y,
+		(float)size.x , (float)size.y,RED);
 }
 
 #pragma endregion

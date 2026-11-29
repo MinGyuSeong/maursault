@@ -34,7 +34,7 @@ void Player::Update(float dt) {
 	Input_Direction();
 	attack->Attack_Before(*this);
 	Input_Select_Weapon();
-	Player_Ui();
+	 Player_Ui();
 	Input_Attack();//에택 다양한 무기로 공격할 예정
 
 	//기초 미완
@@ -60,7 +60,7 @@ void Player::Draw(float dt) {
 		{ (float)anime_size.x / 2 ,(float)anime_size.y }, 0.0f, WHITE);
 
 	if (Get_Draw_Collider()) {
-		std::cout << "Draw_Collider player" << std::endl;
+		//std::cout << "Draw_Collider player" << std::endl;
 		DrawRectangleLinesEx(
 			{
 				pos.x - (float)anime_size.x / 2,
@@ -151,7 +151,7 @@ void Player::Anmation_AD(float dt) {
 		ChangeDirection = false;
 	}
 
-	std::cout << "anime" << std::endl;
+	//std::cout << "anime" << std::endl;
 	if (anime_direc_time < 0.1) {
 		anime_size.x -= 5 * dt;
 		anime_size.y -= 100 * dt;
