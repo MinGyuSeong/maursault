@@ -1,5 +1,4 @@
-#ifndef MAURSAULT_ATTACK_H
-#define MAURSAULT_ATTACK_H
+#pragma once
 #include "Base_information.h"
 #include "Player.h"
 #include "Bullet.h"
@@ -48,4 +47,13 @@ public:
 	virtual void Attack_collision(Player& player) override;
 };
 
-#endif
+class Bomb_Attack: public Attack {
+public:
+	Bomb_Attack() {}
+	~Bomb_Attack() {}
+private:
+
+public:
+	virtual void Attack_Before(Player& player) override;
+	virtual void Attack_(Player& player) override;
+};

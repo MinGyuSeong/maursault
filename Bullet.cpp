@@ -1,6 +1,5 @@
 #include "Bullet.h"
 
-
 Bullet::Bullet(Vector2 pos, Vector2 direction)
 	: pos(pos), direction(direction), speed(5.0f),
 	size({
@@ -137,7 +136,6 @@ void Bullet_Push::collision(Monster& monster) {
 			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
 			return;
 		}
-
 		checkcol.insert({ &monster, 0.1f });
 		monster.Get_Force({ 800,50 });
 		monster.Get_Damage(atk);
@@ -155,4 +153,59 @@ void Bullet_Push::draw_bullet(float dt) {
 }
 
 #pragma endregion
+
+#pragma region Bullet_Bomb
+Bullet_Bomb::Bullet_Bomb(Vector2 pos, Vector2 direction) :
+	Bullet(pos, direction) {
+	this->pos = pos;
+	this->atk = 10;
+
+	this->speed = 2;
+	this->acceleration = 0;
+
+	this->direction = direction;
+	this->size = { 10,10 };
+}
+
+Bullet_Bomb::~Bullet_Bomb() {
+
+}
+
+void Bullet_Bomb::Move(float dt) {
+	pos.x += direction.x * speed * dt * 4;
+	pos.y -= direction.y * speed * dt * 4;
+	direction.y -= acceleration * dt * 4;
+	acceleration += acceleration * dt * 4;
+	if (acceleration > 200) {
+		acceleration = 200;
+	}
+}
+void Bullet_Bomb::collision(Monster& monster) {
+	if (cool > 0.5f) {
+		return;
+	}
+	Rectangle bullet_rect = { pos.x, pos.y,
+		(float)size.x, (float)size.y };
+	Rectangle monster_rect = monster.Return_Rect();
+
+	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
+		std::cout << "aa";
+		if (checkcol.find(&monster) != checkcol.end())
+		{
+			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
+			return;
+		}
+		checkcol.insert({ &monster, 0.1f });
+		monster.Get_Force({ 800,50 });
+		monster.Get_Damage(atk);
+		std::cout << "Bullet PUSH Attack Monster" << std::endl;
+	}
+}
+
+void Bullet_Bomb::draw_bullet(float dt) {
+	DrawRectangle(pos.x, pos.y,
+		(float)size.x, (float)size.y, RED);
+}
+
+#pragma endregion Bullet_Bomb
 

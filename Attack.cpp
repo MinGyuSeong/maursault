@@ -27,9 +27,8 @@ void Attack::Attack_Before(Player& player) {
 void Attack::Attack_(Player& player) {
 
 }
-void Attack::Attack_collision(Player& player) {
 
-}
+
 //void Attack::draw() {
 //
 //}
@@ -134,7 +133,6 @@ void Base_Attack::Attack_(Player& player) {
 	//생성한 총알을 bullets 벡터 리스트에 넣어야지 실행됨
 }
 
-void Base_Attack::Attack_collision(Player& player) {}
 #pragma endregion
 
 #pragma region PUSH
@@ -161,9 +159,36 @@ void Push_Attack::Attack_(Player& player) {
 	bullets.push_back(new Bullet_Push({ player.Return_Pos().x, player.Return_Pos().y - 300 }
 	, { (float)dir, 0 }));
 }
-//{ player.Return_Pos().x, player.Return_Pos().y }
-//{ dir, 0 }
 void Push_Attack::Attack_collision(Player& player) {}
 #pragma endregion
 
 //충돌 체크 
+
+
+#pragma region Bomb_Attack
+
+
+void Bomb_Attack::Attack_Before(Player& player) {
+	int dir = 1;
+
+	if (player.Return_Direc() == RIGHT) {
+		dir *= -1;
+	}
+
+	DrawLine(player.Return_Pos().x,
+		player.Return_Pos().y, 
+		10, player.Return_Pos().y, RED);
+}
+
+void Bomb_Attack::Attack_(Player& player) {
+	int dir = 1;
+	if (player.Return_Direc() == RIGHT) {
+		dir *= -1;
+	}
+	bullets.push_back(new Bullet_Mortar({ 
+		player.Return_Pos().x, player.Return_Pos().y - 300 }
+	, { (float)dir, 0 }));
+}
+
+
+#pragma endregion

@@ -69,3 +69,38 @@ public:
 	virtual void collision(Monster& monster) override;
 	virtual void draw_bullet(float dt) override;
 };
+
+class Bullet_Bomb :public Bullet
+{
+public:
+	float cool;
+	float acceleration;
+
+	Bullet_Bomb(Vector2 pos, Vector2 direction);
+	~Bullet_Bomb();
+
+	virtual void Move(float dt) override;
+	virtual void collision(Monster& monster) override;
+	virtual void draw_bullet(float dt) override;
+};
+
+class  
+{
+public:
+	MyClass();
+	~MyClass();
+
+private:
+
+};
+
+MyClass::MyClass()
+{
+}
+
+MyClass::~MyClass()
+{
+}
+
+
+
