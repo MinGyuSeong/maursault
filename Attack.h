@@ -17,7 +17,7 @@ private:
 public:
 	virtual void Attack_Before(Player& player);//공격하기전 보여주는 ui 공격 마크
 	virtual void Attack_(Player& player);//플레이어에서 인풋시 실행 공격 (불렛 생성)
-	//virtual void Attack_collision(Player& player);//만들어 놓고 안씀 왜만들었지?
+	
 	
 	void update(Player& player);
 	void draw();//만들어 놓고 안씀 
@@ -32,7 +32,6 @@ private:
 public:
 	virtual void Attack_Before(Player& player) override;
 	virtual void Attack_(Player& player) override;
-	//virtual void Attack_collision(Player& player) override;
 };
 
 class Push_Attack : public Attack {
@@ -44,7 +43,7 @@ private:
 public:
 	virtual void Attack_Before(Player& player) override;
 	virtual void Attack_(Player& player) override;
-	//virtual void Attack_collision(Player& player) override;
+
 };
 
 class Bomb_Attack: public Attack {
