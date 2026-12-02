@@ -34,7 +34,10 @@ protected:
 	std::map<Monster*, double> checkcol;
 	double atk_cooltime;
 
+	bool isactive;
+	//
 	Vector2_double Unit_Vector(Vector2& direction);
+	void isactive_false();
 public:
 	virtual void Move(float dt);//총알이 낭아가는 경로 함수
 	virtual void collision(Monster& monster);//몬스터와의 충돌 체크 미완
@@ -51,10 +54,15 @@ public:
 private:
 	float speed_y;
 	float gravity;
+
+	void boom();
+	void collision_boom(Monster& monster);
 public:
 	virtual void Move(float dt) override;
 	virtual void collision(Monster& monster) override;
 	virtual void draw_bullet(float dt) override;
+
+	
 };
 
 class Bullet_Push :public Bullet
@@ -83,24 +91,3 @@ public:
 	virtual void collision(Monster& monster) override;
 	virtual void draw_bullet(float dt) override;
 };
-
-class  
-{
-public:
-	MyClass();
-	~MyClass();
-
-private:
-
-};
-
-MyClass::MyClass()
-{
-}
-
-MyClass::~MyClass()
-{
-}
-
-
-

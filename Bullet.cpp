@@ -1,7 +1,7 @@
 #include "Bullet.h"
 
 Bullet::Bullet(Vector2 pos, Vector2 direction)
-	: pos(pos), direction(direction), speed(5.0f),
+	: pos(pos), direction(direction), speed(5.0f),isactive(true),
 	size({
 		10,10
 		}) {
@@ -17,10 +17,18 @@ void Bullet::Move(float dt) {}
 void Bullet::collision(Monster& monster) {}
 void Bullet::draw_bullet(float dt) {}
 void Bullet::Update(float dt) {
+	if (!isactive) {
+		return;
+	}
+
 	Move(dt);
 
 	//https://life-with-coding.tistory.com/305
 	for (auto mon : checkcol) {
+		if (!isactive) {
+			return;
+		}
+
 		if (mon.first == nullptr) {
 			checkcol.erase(mon.first);
 			continue;
@@ -42,6 +50,11 @@ Vector2_double Bullet::Unit_Vector(Vector2& direction) {
 	double unit = sqrt(direction.x * direction.x + direction.y * direction.y);
 	return { (double)direction.x / unit, (double)direction.y / unit };
 }
+void Bullet::isactive_false(){
+	isactive = false;
+}
+
+
 #pragma region immortar
 Bullet_Mortar::Bullet_Mortar(Vector2 pos, Vector2 direction):
 	Bullet(pos, direction) {

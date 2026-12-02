@@ -159,7 +159,7 @@ void Push_Attack::Attack_(Player& player) {
 	bullets.push_back(new Bullet_Push({ player.Return_Pos().x, player.Return_Pos().y - 300 }
 	, { (float)dir, 0 }));
 }
-void Push_Attack::Attack_collision(Player& player) {}
+
 #pragma endregion
 
 //충돌 체크 
