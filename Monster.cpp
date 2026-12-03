@@ -44,7 +44,9 @@ void draw_monsters(float dt) {
 	for (auto monster : monsters) {
 		monster->Draw( dt);
 	}
+
 }
+
 void update_monsters(float dt, Player& player) {
 	for (auto monster : monsters) {
 		monster->Update(dt,player);
@@ -54,20 +56,18 @@ void Monster::Get_Force(Vector2 add_force) {
 	get_force = add_force;
 }
 void Monster::Update_Force(float dt) {
-	if ((abs(get_force.x) < 3 && abs(get_force.y) < 3)) {
+	if (abs(get_force.x) < 30) {
 		get_force.x = 0;
 		return;
 	}
-
-	pos.x += get_force.x *dt;
-
-	if (get_force.x > 0) {
-		get_force.x -= get_force.x / 100;
+	if (m_direc == RIGHT) {
+		pos.x -= speed * dt;
 	}
-	else
-	{
-		get_force.x += get_force.x / 100;
+	else {
+		pos.x += speed * dt;
 	}
+	pos.x += get_force.x * dt;
+	get_force.x -= get_force.x / 50;
 }
 
 void spawn_monster() {
@@ -106,6 +106,7 @@ std::vector<Monster*> return_monsters() {
 Monster::Monster(Vector2 position, Direction direction) :
 	max_hp(100), hp(100), atk(10),
 	speed(5.0f), attack_range(5.0f), get_force(0),
+	is_hit(0), hitcolor({255,0,0}),
 	pos(position), m_direc(direction),
 	Texture_monster(Texture_monsters),
 	size({ 100,100 }),
@@ -121,6 +122,12 @@ void Monster::Attack_Player(float dt, Player& player) {}
 void Monster::Draw_anime(float dt) {}
 Rectangle Monster::Return_Rect() {
 	return { pos.x, pos.y, size.x, size.y };
+}
+Vector2 Monster::Return_Pos() {
+	return pos;
+}
+Direction Monster::Return_Direc() {
+	return m_direc;
 }
 
 void Monster::Update(float dt, Player& player) {
@@ -145,6 +152,12 @@ void Monster::Get_Damage(int damage) {
 	if (hp < 0) {
 		hp = 0;
 	}
+	int dir = 1;
+	if (m_direc == RIGHT) {
+		dir = -1;
+	}
+	this->Get_Force({(float)50 * dir, 0 });
+	is_hit = true;
 }
 
 #pragma region Monster_Golam
@@ -191,6 +204,7 @@ void Monster_Golam::MoveState(float dt, Player& player) {
 	else {
 		pos.x -= speed*dt;
 	}
+
 	if (player.Return_Pos().x <= pos.x + attack_range &&
 		player.Return_Pos().x >= pos.x - attack_range) {
 		m_state = ATTACK;

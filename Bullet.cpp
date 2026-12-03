@@ -74,6 +74,10 @@ Bullet_Mortar::~Bullet_Mortar() {
 //https://www.omnicalculator.com/physics/trajectory-projectile-motion
 //https://www.reddit.com/r/gamedev/comments/vb47cp/formula_for_an_arching_trajectory_for_2d_game/
 void Bullet_Mortar::Move(float dt) {
+	if (!isactive) {
+		return;
+	}
+
 	pos.x += direction.x * speed * dt * 4;
 	pos.y -= direction.y * speed_y * dt *4;
 	pos.y += direction.y * gravity/2 * dt * 4;
@@ -81,24 +85,22 @@ void Bullet_Mortar::Move(float dt) {
 	if (gravity > 200) {
 		gravity = 200;
 	}
-
 	//총알 움직임 박격포 움직임 패치 예정
 }
 
 //https://jgcoding.tistory.com/11
 void Bullet_Mortar::collision(Monster& monster) {
-
-	//if (checkcol.find(&monster) != checkcol.end())
-	//{
-	//	return;
-	//}
-
-	//checkcol.insert({&monster, 10.0f});
+	if (!isactive) {
+		return;
+	}
 
 	Rectangle bullet_rect = { pos.x, pos.y, (float)size.x, (float)size.y };
 	Rectangle monster_rect = monster.Return_Rect();
 
 	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
+		if (!isactive) {
+			return;
+		}
 		if (checkcol.find(&monster) != checkcol.end())
 		{
 			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
@@ -112,6 +114,9 @@ void Bullet_Mortar::collision(Monster& monster) {
 }
 
 void Bullet_Mortar::draw_bullet(float dt) {
+	if (!isactive) {
+		return;
+	}
 	DrawRectangle(pos.x, pos.y, size.x, size.y, BLACK);
 }
 
@@ -126,7 +131,11 @@ Bullet_Push::Bullet_Push(Vector2 pos, Vector2 direction)
 }
 
 void Bullet_Push::Move(float dt) {
+	if (!isactive) {
+		return;
+	}
 	if (cool > 0.5f) {
+		isactive = false;
 		return;
 	}
 
@@ -135,33 +144,58 @@ void Bullet_Push::Move(float dt) {
 }
 
 void Bullet_Push::collision(Monster& monster) {
-	if (cool > 0.5f) {
+	if (!isactive) {
 		return;
 	}
-	Rectangle bullet_rect = { pos.x, pos.y, 
+	int dir = 0;
+	if (direction.x <0) {
+		dir = -1;
+	}
+
+	Rectangle bullet_rect = { pos.x + dir*size.x, pos.y,
 		(float)size.x, (float)size.y };
+
+	 dir = 1;
+	if (direction.x < 0) {
+		dir = -1;
+	}
 	Rectangle monster_rect = monster.Return_Rect();
 
 	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
+		Direction bullet_direc = LEFT;
+		if (dir<0) {
+			bullet_direc = RIGHT;
+		}
+		
+		if (monster.Return_Direc() != bullet_direc) {
+			return;
+		}
+
 		std::cout << "aa";
 		if (checkcol.find(&monster) != checkcol.end())
 		{
 			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
 			return;
 		}
+
 		checkcol.insert({ &monster, 0.1f });
-		monster.Get_Force({ 800,50 });
+
 		monster.Get_Damage(atk);
+		monster.Get_Force({ (float)500 *dir, 0 });
 		std::cout << "Bullet PUSH Attack Monster" << std::endl;
 	}
 }
 
 void Bullet_Push::draw_bullet(float dt) {
-	if (cool > 0.5f) {
+	if (!isactive) {
 		return;
 	}
+	int dir = 0;
+	if (direction.x < 0) {
+		dir = -1;
+	}
 	//std::cout << "aa" << std::endl;
-	DrawRectangle(pos.x, pos.y,
+	DrawRectangle(pos.x + dir * size.x, pos.y,
 		(float)size.x , (float)size.y,RED);
 }
 
@@ -193,6 +227,7 @@ void Bullet_Bomb::Move(float dt) {
 		acceleration = 200;
 	}
 }
+
 void Bullet_Bomb::collision(Monster& monster) {
 	if (cool > 0.5f) {
 		return;
@@ -202,15 +237,15 @@ void Bullet_Bomb::collision(Monster& monster) {
 	Rectangle monster_rect = monster.Return_Rect();
 
 	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
-		std::cout << "aa";
 		if (checkcol.find(&monster) != checkcol.end())
 		{
 			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
 			return;
 		}
 		checkcol.insert({ &monster, 0.1f });
-		monster.Get_Force({ 800,50 });
 		monster.Get_Damage(atk);
+
+
 		std::cout << "Bullet PUSH Attack Monster" << std::endl;
 	}
 }
