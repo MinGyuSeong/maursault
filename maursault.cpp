@@ -26,13 +26,13 @@ int main()
 
     SetTargetFPS(SET_FrameRate);
 
-    double timer = 0;
+    double timer = 30;
 
     while (!WindowShouldClose())
     {
         float dt = GetFrameTime();
         timer += GetFrameTime();
-		if (timer >=3) {
+		if (timer >=30) {
             //monsters.push_back(new Monster_Robot({ 0, WINDOW_HEIGHT / 2 + 200 },
             //    Direction::RIGHT));
             //monsters.push_back(new Monster_Robot({ 1980, WINDOW_HEIGHT / 2 + 200 },

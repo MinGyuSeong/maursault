@@ -54,7 +54,6 @@ void Bullet::isactive_false(){
 	isactive = false;
 }
 
-
 #pragma region immortar
 Bullet_Mortar::Bullet_Mortar(Vector2 pos, Vector2 direction):
 	Bullet(pos, direction) {
@@ -66,6 +65,9 @@ Bullet_Mortar::Bullet_Mortar(Vector2 pos, Vector2 direction):
 	this->gravity = 2;
 	this->direction = direction;
 	this->size = { 10,10 };
+
+	this->boom_cool = 0.0f;
+	this->is_boom = false;
 }
 
 Bullet_Mortar::~Bullet_Mortar() {
@@ -77,7 +79,10 @@ void Bullet_Mortar::Move(float dt) {
 	if (!isactive) {
 		return;
 	}
-
+	if (is_boom) {
+		boom(dt);
+		return;
+	}
 	pos.x += direction.x * speed * dt * 4;
 	pos.y -= direction.y * speed_y * dt *4;
 	pos.y += direction.y * gravity/2 * dt * 4;
@@ -98,6 +103,7 @@ void Bullet_Mortar::collision(Monster& monster) {
 	Rectangle monster_rect = monster.Return_Rect();
 
 	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
+
 		if (!isactive) {
 			return;
 		}
@@ -106,11 +112,23 @@ void Bullet_Mortar::collision(Monster& monster) {
 			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
 			return;
 		}
-		
+		//if (pos.y<) {
+		//	boom();
+		//	return;
+		//}
+		is_boom = true;
 		checkcol.insert({ &monster, 0.1f });
 		monster.Get_Damage(atk);
 		std::cout << "Bullet Attack Monster" << std::endl;
 	}
+}
+
+void Bullet_Mortar::boom(float dt) {
+	if (boom_cool >1.0f) {
+		isactive = false;
+	}
+	boom_cool += dt;
+	DrawCircle(pos.x, pos.y, 100, RED);
 }
 
 void Bullet_Mortar::draw_bullet(float dt) {
@@ -255,5 +273,12 @@ void Bullet_Bomb::draw_bullet(float dt) {
 		(float)size.x, (float)size.y, RED);
 }
 
-#pragma endregion Bullet_Bomb
+#pragma endregion 
+
+
+#pragma region 
+
+
+
+#pragma endregion
 

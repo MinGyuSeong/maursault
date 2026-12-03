@@ -46,6 +46,16 @@ public:
 	void Draw(float dt);
 };
 
+struct effect
+{
+	Vector2 pos;
+	Vector2 direction;
+	Color color;
+	float size;
+	float time;
+};
+
+//https://minecraft.fandom.com/ko/wiki/%ED%8F%AD%EB%B0%9C
 class Bullet_Mortar :public Bullet
 {
 public:
@@ -55,14 +65,15 @@ private:
 	float speed_y;
 	float gravity;
 
-	void boom();
+	float boom_cool;
+	bool is_boom;
+
+	void boom(float dt);
 	void collision_boom(Monster& monster);
 public:
 	virtual void Move(float dt) override;
 	virtual void collision(Monster& monster) override;
 	virtual void draw_bullet(float dt) override;
-
-	
 };
 
 class Bullet_Push :public Bullet

@@ -37,7 +37,6 @@ struct Monster_spawn
 	Vector2 pos;
 	Direction dir;
 };
-
 static std::vector<Monster_spawn> monster_spawn;
 
 void draw_monsters(float dt) {
@@ -165,7 +164,7 @@ void Monster::Get_Damage(int damage) {
 Monster_Golam::Monster_Golam(Vector2 position, Direction direction)
 	:Monster(position, direction) {
 	this->max_hp = 100;
-	this->atk = 10;
+	this->atk = 1;
 	this->speed = 100;
 
 	this->attack_range = 110;
@@ -335,7 +334,7 @@ void Monster_Golam::Draw_anime(float dt) {
 Monster_Wizard::Monster_Wizard(Vector2 position, Direction direction)
 	:Monster(position, direction) {
 	this->max_hp = 90;
-	this->atk = 18;
+	this->atk = 1;
 	this->speed = 100;
 
 	this->attack_range = 480;
@@ -512,7 +511,7 @@ void Monster_Wizard::Draw_anime(float dt) {
 Monster_Fish::Monster_Fish(Vector2 position, Direction direction)
 	:Monster(position, direction) {
 	this->max_hp = 20;
-	this->atk = 30;
+	this->atk = 1;
 	this->speed = 300;
 
 	this->attack_range = 0;
@@ -568,6 +567,7 @@ void Monster_Fish::Attack_State(float dt, Player& player) {
 	if (player.Return_Pos().x < pos.x + 4 &&
 		player.Return_Pos().x > pos.x - 4) {
 		player.Get_Damage(atk);
+		m_state = DIE;
 	}
 	return;
 }
@@ -605,7 +605,7 @@ void Monster_Fish::Draw_anime(float dt) {
 Monster_Dog::Monster_Dog(Vector2 position, Direction direction)
 	:Monster(position, direction) {
 	this->max_hp = 180;
-	this->atk = 13;
+	this->atk = 1;
 	this->speed = 150;
 
 	this->attack_range = 100;
@@ -655,8 +655,10 @@ void Monster_Dog::Attack_State(float dt, Player& player) {
 		m_state = MOVE;
 		return;
 	}
+
 	if (attack_timer >= attack_coolTime) {
 		//std::cout << "Getcool" << std::endl;
+		attack_timer = 0;
 		Attack_Player(dt,player);
 		return;
 	}
@@ -670,17 +672,8 @@ void Monster_Dog::Die_State(float dt, Player& player) {
 }
 
 void Monster_Dog::Attack_Player(float dt, Player& player) {
-	Rectangle player_rect = player.Return_Rect();
-	Rectangle monster_rect = Return_Rect();
+	player.Get_Damage(atk);
 
-	
-
-	if (CheckCollisionRecs(player_rect, monster_rect)) {
-		player.Get_Damage(atk);
-		//std::cout << "Dog Monster Attack Player" << std::endl;
-		return;
-	}
-	attack_timer = 0;
 	//std::cout << "Dog Try Attack" << std::endl;
 	return;
 }
@@ -756,3 +749,6 @@ void Monster_Dog::Draw_anime(float dt) {
 	anime_timer += dt;
 }
 #pragma endregion
+
+
+
