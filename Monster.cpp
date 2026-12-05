@@ -740,7 +740,7 @@ Monster_Dog::Monster_Dog(Vector2 position, Direction direction)
 	this->speed = 400;
 
 	this->attack_range = 100;
-	this->attack_coolTime = 2;
+	this->attack_coolTime = 1.7;
 
 
 	this->Texture_monster = Texture_monster_Dog;
@@ -748,7 +748,7 @@ Monster_Dog::Monster_Dog(Vector2 position, Direction direction)
 	this->idle_img = { 3,32,492,230 };
 	this->attack_img = { 570,45,590, 230  };
 	this->hit_img = {1148, 6, 485, 287 };
-	this->zoom = 2.3f;
+	this->zoom = 2.6f;
 
 	this->size = { anime_cut.width / zoom, anime_cut.height / zoom };
 
@@ -805,18 +805,42 @@ void Monster_Dog::Attack_State(float dt, Player& player) {
 		anime_cut = idle_img;
 		size = { anime_cut.width / zoom, anime_cut.height / zoom };
 		anime_size = size;
+		attack_timer = 0;
 		return;
 	}
-	if (attack_timer >= attack_coolTime) {
-		//std::cout << "Getcool" << std::endl;
+
+	if (attack_timer < attack_coolTime / 2) {
+		anime_cut = idle_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+	}
+	else if(attack_timer < attack_coolTime * 0.8){
+		anime_cut = attack_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+	}
+	else if (attack_timer >= attack_coolTime) {
 		attack_timer = 0;
 		Attack_Player(dt, player);
 		anime_cut = idle_img;
 		size = { anime_cut.width / zoom, anime_cut.height / zoom };
 		anime_size = size;
-		if (attack_timer)
-			return;
 	}
+	//
+	//if (attack_timer >= attack_coolTime) {
+	//	//std::cout << "Getcool" << std::endl;
+	//	attack_timer = 0;
+	//	Attack_Player(dt, player);
+	//	anime_cut = idle_img;
+	//	size = { anime_cut.width / zoom, anime_cut.height / zoom };
+	//	anime_size = size;
+	//	return;
+	//}
+	//else if (attack_timer > attack_coolTime / 2 && attack_timer < attack_coolTime) {
+	//	anime_cut = attack_img;
+	//	size = { anime_cut.width / zoom, anime_cut.height / zoom };
+	//	anime_size = size;
+	//}
 	attack_timer += dt;
 }
 //주금
@@ -868,20 +892,59 @@ void Monster_Dog::Draw_anime(float dt) {
 	if (m_state == ATTACK) {
 		//anime_rotate = 0;
 		anime_timer = 0;
+
+
+		if (attack_timer >= 1.1 && attack_timer <= 1.7) {
+			
+			if (m_direc == RIGHT) {
+				anime_size.y = (anime_size.y+ 28 * (1 - (attack_timer - 1.0f) / 0.5f));
+				anime_rotate = 8;
+			}
+			else {
+				anime_size.y = (anime_size.y + 28 * (1 - (attack_timer - 1.0f) / 0.5f));
+				anime_rotate = -6;
+			}
+		}
+		else if (attack_timer >= 0.5 && attack_timer < 1.1) {
+			if (m_direc == RIGHT) {
+				anime_size.y = (anime_size.y - 20 * (1 - (attack_timer - 0.5f) / 0.5f));
+				anime_rotate = -10;
+			}
+			else {
+				anime_size.y = (anime_size.y - 20 * (1 - (attack_timer - 0.5f) / 0.5f));
+				anime_rotate = 10;
+			}
+		}
+		else {
+			anime_size.y = size.y;
+			anime_rotate = 3;
+		}
+
 	}
 	else if (m_state == MOVE) {
 
 		if (anime_timer < 0.2) {
 			anime_size.x = size.x;
 			anime_size.y = size.y;
-			anime_rotate = -2;
+
+			if(m_direc == RIGHT){
+				anime_rotate = -8;
+			}
+			else {
+				anime_rotate = 6;
+			}
 		}
 		else if (anime_timer < 0.4) {
 			if (anime_rotate == -2) {
 				anime_size.x = size.x;
 				anime_size.y = size.y;
 			}
-			anime_rotate = 12;
+			if (m_direc == RIGHT) {
+				anime_rotate = 3;
+			}
+			else {
+				anime_rotate = -2;
+			}
 		}
 		else {
 			anime_timer = 0;
@@ -896,10 +959,10 @@ void Monster_Dog::Draw_anime(float dt) {
 	}
 	else if (m_state == HIT) {
 		if (m_direc == RIGHT) {
-			anime_rotate = -7;
+			anime_rotate = -17;
 		}
 		else {
-			anime_rotate = 7;
+			anime_rotate = 17;
 		}
 	}
 	if (m_state == DIE) {
