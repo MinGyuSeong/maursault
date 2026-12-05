@@ -16,7 +16,8 @@ class Monster
 {
 public:
 	Monster(Vector2 position, Direction direction);
-	~Monster();
+	virtual ~Monster();
+
 protected:
 	int max_hp;
 	int hp;
@@ -27,6 +28,13 @@ protected:
 	float attack_range;
 	double attack_coolTime;//공격 쿨타임
 	double attack_timer;//공격 타이머
+
+	float is_hit;
+	Color hitcolor;
+
+	bool ais_hit = false;
+	float ahit_timer = 0;
+	float ahit_during = 0.3;
 
 	double anime_timer = 0;
 
@@ -44,19 +52,27 @@ public:
 	virtual Rectangle Return_Rect();
 	Vector2 Return_Pos();
 	void Get_Force(Vector2 add_foce);
+	Direction Return_Direc();
+
+	void Get_Damage(int damage);
+
+	bool is_dead();
 
 	void Update(float dt, Player& player);
+
+	void Update_Ahit(float dt);
+
 	void Draw(float dt);
 
-	virtual void MoveState(float dt,Player& player);//움직임 플레이어에게 다가감
+	virtual void MoveState(float dt, Player& player);//움직임 플레이어에게 다가감
 	virtual void Attack_State(float dt, Player& player);//사정거리에 들어오면 공격함 
 	virtual void Die_State(float dt, Player& player);//hp<0 아무 행동도 하지 않음
+	virtual void Hit_State(float dt, Player& player);//맞았을때 행동
 
 	virtual void Attack_Player(float dt, Player& player);//Attack_State 플레이어를 공격
 
 	virtual void Draw_anime(float dt);
 
-	void Get_Damage(int damage);
 private:
 	void Update_Force(float dt);
 };
@@ -88,30 +104,7 @@ private:
 	나름 깔끔하게 보일려고 class랑 헤더파일 써봤는데 이거 때매 더 복잡아진것 같기도 하고 잘모르겠음 ㄷㄷ
 */
 
-class Monster_Dog : public Monster {
-public:
-	Monster_Dog(Vector2 position, Direction direction);
-	~Monster_Dog();
-private:
-	Rectangle anime_cut;
 
-	Rectangle idle_img;
-	Rectangle attack_1_img;
-	Rectangle attack_2_img;
-
-	float zoom;
-	int anime_rotate;
-	//virtual funition
-	virtual Rectangle Return_Rect() override;
-
-	virtual void MoveState(float dt, Player& player) override;
-	virtual void Attack_State(float dt, Player& player) override;
-	virtual void Die_State(float dt, Player& player) override;
-
-	virtual void Attack_Player(float dt, Player& player) override;
-
-	virtual void Draw_anime(float dt) override;
-};
 
 class Monster_Wizard : public Monster {
 public:
@@ -133,6 +126,8 @@ private:
 	virtual void MoveState(float dt, Player& player) override;
 	virtual void Attack_State(float dt, Player& player) override;
 	virtual void Die_State(float dt, Player& player) override;
+
+	virtual void Hit_State(float dt, Player& player) override;
 
 	virtual void Attack_Player(float dt, Player& player) override;
 
@@ -164,6 +159,10 @@ public:
 private:
 	int anime_rotate;
 
+	Rectangle anime_cut;
+
+	Rectangle idle_img;
+	Rectangle attack_ready_img;
 	//
 	//virtual funition
 	virtual Rectangle Return_Rect() override;
@@ -176,5 +175,61 @@ private:
 
 	virtual void Draw_anime(float dt) override;
 };
+
+class Monster_Dog : public Monster {
+public:
+	Monster_Dog(Vector2 position, Direction direction);
+	~Monster_Dog();
+private:
+	Rectangle anime_cut;
+
+	Rectangle idle_img;
+	Rectangle attack_img;
+	Rectangle hit_img;
+
+	float zoom;
+	int anime_rotate;
+	//virtual funition
+	virtual Rectangle Return_Rect() override;
+
+	virtual void MoveState(float dt, Player& player) override;
+	virtual void Attack_State(float dt, Player& player) override;
+	virtual void Die_State(float dt, Player& player) override;
+
+	virtual void Hit_State(float dt, Player& player) override;
+
+	virtual void Attack_Player(float dt, Player& player) override;
+
+	virtual void Draw_anime(float dt) override;
+};
+
+class Monster_Gundam : public Monster {
+public:
+	Monster_Gundam(Vector2 position, Direction direction);
+	~Monster_Gundam();
+private:
+	int anime_rotate;
+
+	Rectangle anime_cut;
+
+	Rectangle idle_img;
+	Rectangle attack_img;
+	float zoom;
+	//
+	//virtual funition
+	virtual Rectangle Return_Rect() override;
+
+
+	virtual void MoveState(float dt, Player& player) override;
+	virtual void Attack_State(float dt, Player& player) override;
+	virtual void Die_State(float dt, Player& player) override;
+
+	virtual void Attack_Player(float dt, Player& player) override;
+
+	virtual void Hit_State(float dt, Player& player);
+
+	virtual void Draw_anime(float dt) override;
+};
+
 
 std::vector<Monster*> return_monsters();

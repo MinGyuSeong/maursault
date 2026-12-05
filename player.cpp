@@ -151,7 +151,7 @@ void Player::Anmation_AD(float dt) {
 		ChangeDirection = false;
 	}
 
-	std::cout << "anime" << std::endl;
+	//std::cout << "anime" << std::endl;
 	if (anime_direc_time < 0.1) {
 		anime_size.x -= 5 * dt;
 		anime_size.y -= 100 * dt;
