@@ -27,9 +27,8 @@ void Attack::Attack_Before(Player& player) {
 void Attack::Attack_(Player& player) {
 
 }
-void Attack::Attack_collision(Player& player) {
 
-}
+
 //void Attack::draw() {
 //
 //}
@@ -134,25 +133,62 @@ void Base_Attack::Attack_(Player& player) {
 	//생성한 총알을 bullets 벡터 리스트에 넣어야지 실행됨
 }
 
-void Base_Attack::Attack_collision(Player& player) {}
 #pragma endregion
 
 #pragma region PUSH
 void Push_Attack::Attack_Before(Player& player) {
-	DrawRectangle(player.Return_Pos().x, player.Return_Pos().y,
-		100, 500,BLACK
+	//std::cout << "sss  "<< player.Return_Pos().x<<"::" << player.Return_Pos().y << std::endl;
+	int dir = 0;
+	if (player.Return_Direc()==RIGHT) {
+		dir = 300;
+	}
+	
+	DrawRectangleLinesEx(
+		{player.Return_Pos().x-dir, player.Return_Pos().y - 200,
+		(float)300, (float)100}
+		,5, RED
 	);
 }
 
 void Push_Attack::Attack_(Player& player) {
-	DrawRectangle(player.Return_Pos().x, player.Return_Pos().y + 50,
-		100, 50, BLACK
-	);
+	int dir = 1;
+	if (player.Return_Direc() == RIGHT) {
+		dir = -1;
+	}
+
+	bullets.push_back(new Bullet_Push({ player.Return_Pos().x, player.Return_Pos().y - 300 }
+	, { (float)dir, 0 }));
 }
 
-void Push_Attack::Attack_collision(Player& player) {
-	
-}
 #pragma endregion
 
 //충돌 체크 
+
+
+#pragma region Bomb_Attack
+
+
+void Bomb_Attack::Attack_Before(Player& player) {
+	int dir = 1;
+
+	if (player.Return_Direc() == RIGHT) {
+		dir *= -1;
+	}
+
+	DrawLine(player.Return_Pos().x,
+		player.Return_Pos().y, 
+		10, player.Return_Pos().y, RED);
+}
+
+void Bomb_Attack::Attack_(Player& player) {
+	int dir = 1;
+	if (player.Return_Direc() == RIGHT) {
+		dir *= -1;
+	}
+	bullets.push_back(new Bullet_Mortar({ 
+		player.Return_Pos().x, player.Return_Pos().y - 300 }
+	, { (float)dir, 0 }));
+}
+
+
+#pragma endregion

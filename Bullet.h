@@ -34,7 +34,10 @@ protected:
 	std::map<Monster*, double> checkcol;
 	double atk_cooltime;
 
+	bool isactive;
+	//
 	Vector2_double Unit_Vector(Vector2& direction);
+	void isactive_false();
 public:
 	virtual void Move(float dt);//총알이 낭아가는 경로 함수
 	virtual void collision(Monster& monster);//몬스터와의 충돌 체크 미완
@@ -43,6 +46,13 @@ public:
 	void Draw(float dt);
 };
 
+struct effect
+{
+	float size;
+	float time;
+};
+
+//https://minecraft.fandom.com/ko/wiki/%ED%8F%AD%EB%B0%9C
 class Bullet_Mortar :public Bullet
 {
 public:
@@ -51,6 +61,13 @@ public:
 private:
 	float speed_y;
 	float gravity;
+
+	bool is_boom;
+
+	void boom(float dt);
+	void collision_boom(Monster& monster);
+	effect morar_effect;
+
 public:
 	virtual void Move(float dt) override;
 	virtual void collision(Monster& monster) override;
@@ -64,6 +81,20 @@ public:
 
 	Bullet_Push(Vector2 pos, Vector2 direction);
 	~Bullet_Push();
+
+	virtual void Move(float dt) override;
+	virtual void collision(Monster& monster) override;
+	virtual void draw_bullet(float dt) override;
+};
+
+class Bullet_Bomb :public Bullet
+{
+public:
+	float cool;
+	float acceleration;
+
+	Bullet_Bomb(Vector2 pos, Vector2 direction);
+	~Bullet_Bomb();
 
 	virtual void Move(float dt) override;
 	virtual void collision(Monster& monster) override;
