@@ -125,10 +125,10 @@ Rectangle Monster::Return_Rect() {
 Vector2 Monster::Return_Pos() {
 	return pos;
 }
-Direction Monster::Return_Direc() {
+Direction Monster::Return_Direc()
+ {
 	return m_direc;
 }
-
 void Monster::Update(float dt, Player& player) {
 	MoveState(dt,player);
 	Attack_State(dt,player);

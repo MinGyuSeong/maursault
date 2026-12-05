@@ -48,9 +48,6 @@ public:
 
 struct effect
 {
-	Vector2 pos;
-	Vector2 direction;
-	Color color;
 	float size;
 	float time;
 };
@@ -65,11 +62,12 @@ private:
 	float speed_y;
 	float gravity;
 
-	float boom_cool;
 	bool is_boom;
 
 	void boom(float dt);
 	void collision_boom(Monster& monster);
+	effect morar_effect;
+
 public:
 	virtual void Move(float dt) override;
 	virtual void collision(Monster& monster) override;

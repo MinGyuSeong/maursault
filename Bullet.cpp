@@ -66,8 +66,9 @@ Bullet_Mortar::Bullet_Mortar(Vector2 pos, Vector2 direction):
 	this->direction = direction;
 	this->size = { 10,10 };
 
-	this->boom_cool = 0.0f;
 	this->is_boom = false;
+
+	this->morar_effect = { 100.0f, 1.0f };
 }
 
 Bullet_Mortar::~Bullet_Mortar() {
@@ -76,9 +77,6 @@ Bullet_Mortar::~Bullet_Mortar() {
 //https://www.omnicalculator.com/physics/trajectory-projectile-motion
 //https://www.reddit.com/r/gamedev/comments/vb47cp/formula_for_an_arching_trajectory_for_2d_game/
 void Bullet_Mortar::Move(float dt) {
-	if (!isactive) {
-		return;
-	}
 	if (is_boom) {
 		boom(dt);
 		return;
@@ -95,18 +93,10 @@ void Bullet_Mortar::Move(float dt) {
 
 //https://jgcoding.tistory.com/11
 void Bullet_Mortar::collision(Monster& monster) {
-	if (!isactive) {
-		return;
-	}
-
 	Rectangle bullet_rect = { pos.x, pos.y, (float)size.x, (float)size.y };
 	Rectangle monster_rect = monster.Return_Rect();
 
 	if (CheckCollisionRecs(bullet_rect, monster_rect)) {
-
-		if (!isactive) {
-			return;
-		}
 		if (checkcol.find(&monster) != checkcol.end())
 		{
 			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
@@ -124,11 +114,9 @@ void Bullet_Mortar::collision(Monster& monster) {
 }
 
 void Bullet_Mortar::boom(float dt) {
-	if (boom_cool >1.0f) {
-		isactive = false;
-	}
-	boom_cool += dt;
-	DrawCircle(pos.x, pos.y, 100, RED);
+	DrawCircle(pos.x, pos.y, morar_effect.size, BLUE);
+
+	morar_effect.time -= dt;
 }
 
 void Bullet_Mortar::draw_bullet(float dt) {
@@ -137,6 +125,7 @@ void Bullet_Mortar::draw_bullet(float dt) {
 	}
 	DrawRectangle(pos.x, pos.y, size.x, size.y, BLACK);
 }
+
 
 #pragma endregion
 
@@ -217,7 +206,7 @@ void Bullet_Push::draw_bullet(float dt) {
 		(float)size.x , (float)size.y,RED);
 }
 
-#pragma endregion
+#pragma endregion              
 
 #pragma region Bullet_Bomb
 Bullet_Bomb::Bullet_Bomb(Vector2 pos, Vector2 direction) :
