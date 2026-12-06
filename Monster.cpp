@@ -48,6 +48,7 @@ struct Monster_spawn
 	Vector2 pos;
 	Direction dir;
 };
+
 static std::vector<Monster_spawn> monster_spawn;
 
 void draw_monsters(float dt) {
@@ -117,11 +118,11 @@ void spawn_monster() {
 
 	monsters.push_back(new Monster_Fly({ 0, WINDOW_HEIGHT / 2 },
 		Direction::RIGHT));
-	monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2},
+	monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 },
 		Direction::LEFT));
 
 	if (!monster_spawn.empty()) {
-		Monster_spawn monster =monster_spawn.back();
+		Monster_spawn monster = monster_spawn.back();
 		monster_spawn.pop_back();
 		monsters.push_back(new Monster_Fish(monster.pos, monster.dir));
 
@@ -138,7 +139,8 @@ void spawn_monster2() {
 		}
 		else if (monster.type == Monster_type::FLY) {
 			monsters.push_back(new Monster_Fly_1(monster.pos, monster.dir));
-		} else if (monster.type == Monster_type::BAE) {
+		}
+		else if (monster.type == Monster_type::BAE) {
 			monsters.push_back(new Monster_Bae(monster.pos, monster.dir));
 		}
 	}
@@ -173,7 +175,6 @@ Rectangle Monster::Return_Rect() {
 Vector2 Monster::Return_Pos() {
 	return pos;
 }
-
 Direction Monster::Return_Direc() {
 	return m_direc;
 }
@@ -239,8 +240,6 @@ void Monster::Get_Damage(int damage) {
 
 bool Monster::is_dead() {
 	return m_state == DIE;
-	this->Get_Force({(float)50 * dir, 0 });
-	is_hit = true;
 }
 
 #pragma region Monster_Golam
@@ -248,7 +247,7 @@ bool Monster::is_dead() {
 Monster_Golam::Monster_Golam(Vector2 position, Direction direction)
 	:Monster(position, direction) {
 	this->max_hp = 100;
-	this->atk = 1;
+	this->atk = 10;
 	this->speed = 100;
 
 	this->attack_range = 110;
@@ -441,7 +440,7 @@ void Monster_Golam::Draw_anime(float dt) {
 Monster_Wizard::Monster_Wizard(Vector2 position, Direction direction)
 	:Monster(position, direction) {
 	this->max_hp = 90;
-	this->atk = 1;
+	this->atk = 18;
 	this->speed = 100;
 
 	this->attack_range = 550;
@@ -542,7 +541,7 @@ void Monster_Wizard::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Wizard::Return_Rect() {
-	return { pos.x - size.x / 2, pos.y - size.y, size.x /8*7, size.y };
+	return { pos.x - size.x / 2, pos.y - size.y, size.x / 8 * 7, size.y };
 }
 
 void Monster_Wizard::Draw_anime(float dt) {
@@ -664,8 +663,8 @@ void Monster_Wizard::Draw_anime(float dt) {
 /// 
 Monster_Fish::Monster_Fish(Vector2 position, Direction direction)
 	:Monster(position, direction) {
-	this->max_hp = 20;
-	this->atk = 1;
+	this->max_hp = 1;
+	this->atk = 30;
 	this->speed = 300;
 
 	this->attack_range = 1;
@@ -709,7 +708,6 @@ void Monster_Fish::Attack_State(float dt, Player& player) {
 	if (m_state != ATTACK) {
 		return;
 	}
-	}	
 	//std::cout << "Monster Attack Player Fish s" << std::endl;
 	//std::cout << "Monster Attack Player Fish sadafda" << std::endl;
 	if (m_direc == RIGHT) {
@@ -767,18 +765,18 @@ void Monster_Fish::Draw_anime(float dt) {
 Monster_Dog::Monster_Dog(Vector2 position, Direction direction)
 	:Monster(position, direction) {
 	this->max_hp = 180;
-	this->atk = 1;
-	this->speed = 150;
+	this->atk = 13;
+	this->speed = 400;
 
 	this->attack_range = 100;
 	this->attack_coolTime = 1.7;
 
 
 	this->Texture_monster = Texture_monster_Dog;
- //3,32,492,230    570,45,590, 230 1148, 6, 485, 287 
+	//3,32,492,230    570,45,590, 230 1148, 6, 485, 287 
 	this->idle_img = { 3,32,492,230 };
-	this->attack_img = { 570,45,590, 230  };
-	this->hit_img = {1148, 6, 485, 287 };
+	this->attack_img = { 570,45,590, 230 };
+	this->hit_img = { 1148, 6, 485, 287 };
 	this->zoom = 2.6f;
 
 	this->size = { anime_cut.width / zoom, anime_cut.height / zoom };
@@ -845,13 +843,12 @@ void Monster_Dog::Attack_State(float dt, Player& player) {
 		size = { anime_cut.width / zoom, anime_cut.height / zoom };
 		anime_size = size;
 	}
-	else if(attack_timer < attack_coolTime * 0.8){
+	else if (attack_timer < attack_coolTime * 0.8) {
 		anime_cut = attack_img;
 		size = { anime_cut.width / zoom, anime_cut.height / zoom };
 		anime_size = size;
 	}
 	else if (attack_timer >= attack_coolTime) {
-		//std::cout << "Getcool" << std::endl;
 		attack_timer = 0;
 		Attack_Player(dt, player);
 		anime_cut = idle_img;
@@ -898,8 +895,13 @@ void Monster_Dog::Attack_Player(float dt, Player& player) {
 	Rectangle monster_rect = Return_Rect();
 
 
-	player.Get_Damage(atk);
 
+	if (CheckCollisionRecs(player_rect, monster_rect)) {
+		player.Get_Damage(atk);
+		//std::cout << "Dog Monster Attack Player" << std::endl;
+		return;
+	}
+	attack_timer = 0;
 	//std::cout << "Dog Try Attack" << std::endl;
 	return;
 }
@@ -922,9 +924,9 @@ void Monster_Dog::Draw_anime(float dt) {
 
 
 		if (attack_timer >= 1.1 && attack_timer <= 1.7) {
-			
+
 			if (m_direc == RIGHT) {
-				anime_size.y = (anime_size.y+ 28 * (1 - (attack_timer - 1.0f) / 0.5f));
+				anime_size.y = (anime_size.y + 28 * (1 - (attack_timer - 1.0f) / 0.5f));
 				anime_rotate = 8;
 			}
 			else {
@@ -954,7 +956,7 @@ void Monster_Dog::Draw_anime(float dt) {
 			anime_size.x = size.x;
 			anime_size.y = size.y;
 
-			if(m_direc == RIGHT){
+			if (m_direc == RIGHT) {
 				anime_rotate = -8;
 			}
 			else {
@@ -1153,7 +1155,7 @@ void Monster_Gundam::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Gundam::Return_Rect() {
-	return { pos.x - size.x / 2 /9*7, pos.y - size.y, size.x/7*6, size.y};
+	return { pos.x - size.x / 2 / 9 * 7, pos.y - size.y, size.x / 7 * 6, size.y };
 }
 
 void Monster_Gundam::Draw_anime(float dt) {
@@ -1256,9 +1258,9 @@ void Monster_Gundam::Draw_anime(float dt) {
 	if (Get_Draw_Collider()) {
 		DrawRectangleLinesEx(
 			{
-				pos.x - anime_size.x / 2 /9*7,
+				pos.x - anime_size.x / 2 / 9 * 7,
 				pos.y - anime_size.y ,
-				anime_size.x/7*6,
+				anime_size.x / 7 * 6,
 				anime_size.y
 			}, 3, BLUE
 		);
@@ -1351,7 +1353,7 @@ void Monster_Fly::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Fly::Return_Rect() {
-	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y/8*7 };
+	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y / 8 * 7 };
 }
 
 void Monster_Fly::Draw_anime(float dt) {
@@ -1363,7 +1365,7 @@ void Monster_Fly::Draw_anime(float dt) {
 	}
 
 	if (m_state == MOVE) {
-		if(m_direc==RIGHT)
+		if (m_direc == RIGHT)
 		{
 			anime_rotate = 8;
 		}
@@ -1409,7 +1411,7 @@ void Monster_Fly::Draw_anime(float dt) {
 				pos.x - anime_size.x / 2,
 				pos.y - anime_size.y ,
 				anime_size.x,
-				anime_size.y/8*7
+				anime_size.y / 8 * 7
 			}, 3, BLUE
 		);
 		DrawRectangleLinesEx(
@@ -1467,8 +1469,8 @@ void Monster_Fly_1::MoveState(float dt, Player& player) {
 		pos.x -= speed * dt;
 	}
 	if (player.Return_Pos().x < pos.x + attack_range &&
-		player.Return_Pos().x > pos.x - attack_range && drop==false) {
-		
+		player.Return_Pos().x > pos.x - attack_range && drop == false) {
+
 		m_state = STOP;
 	}
 }
@@ -1507,7 +1509,7 @@ void Monster_Fly_1::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Fly_1::Return_Rect() {
-	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y/2 };
+	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y / 2 };
 }
 
 void Monster_Fly_1::Draw_anime(float dt) {
@@ -1534,9 +1536,10 @@ void Monster_Fly_1::Draw_anime(float dt) {
 		else {
 			anime_rotate = 7;
 		}
-	}else if(m_state == STOP && drop==false) {
+	}
+	else if (m_state == STOP && drop == false) {
 		anime_rotate = 0;
-		
+
 		if (anime_timer > 1.2) {
 			drop = true;
 			m_state = MOVE;
@@ -1550,7 +1553,8 @@ void Monster_Fly_1::Draw_anime(float dt) {
 			else {
 				anime_rotate = -5;
 			}
-		}else if (anime_timer < 0.4) {
+		}
+		else if (anime_timer < 0.4) {
 			pos.y -= 8;
 			anime_size.y -= 8;
 			if (m_direc == RIGHT) {
@@ -1596,7 +1600,7 @@ void Monster_Fly_1::Draw_anime(float dt) {
 				pos.x - anime_size.x / 2,
 				pos.y - anime_size.y ,
 				anime_size.x,
-				anime_size.y/2
+				anime_size.y / 2
 			}, 3, BLUE
 		);
 		DrawRectangleLinesEx(
@@ -1662,7 +1666,7 @@ void Monster_Bae::MoveState(float dt, Player& player) {
 	}
 
 	if (player.Return_Pos().x < pos.x + attack_range &&
-		player.Return_Pos().x > pos.x - attack_range&& drop == true) {
+		player.Return_Pos().x > pos.x - attack_range && drop == true) {
 		m_state = ATTACK;
 		attack_timer = attack_coolTime / 2;//선 공격 쿨타임
 
@@ -1829,7 +1833,7 @@ void Monster_Bae::Draw_anime(float dt) {
 		else if (anime_timer < 1.6) {
 			anime_rotate -= 4;
 		}
-		else{
+		else {
 			anime_rotate = 0;
 		}
 	}
@@ -1858,7 +1862,7 @@ void Monster_Bae::Draw_anime(float dt) {
 		}
 		else if (attack_timer < 0.28) {
 			anime_size.y += 20;
-			if(m_direc==RIGHT) {
+			if (m_direc == RIGHT) {
 				anime_rotate += 3;
 			}
 			else {
