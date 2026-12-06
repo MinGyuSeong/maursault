@@ -8,8 +8,16 @@ void draw_bullets(float dt) {
 }
 
 void update_bullets(float dt) {
-	for (auto bullet : bullets) {
-		bullet->Update(dt);
+	for (auto bullet = bullets.begin(); bullet != bullets.end(); ) {
+		(*bullet)->Update(dt);
+
+		if (!(*bullet)->Return_isactive()) {
+			delete* bullet;
+			bullet = bullets.erase(bullet);
+		}
+		else {
+			++bullet;
+		}
 	}
 }
 
@@ -44,14 +52,17 @@ void Attack::Attack_(Player& player) {
 void Base_Attack::Attack_Before(Player& player) {
 	Vector2 mouse = {GetMouseX(),  player.Return_Pos().y};
 	Vector2 player_pos = player.Return_Pos();
+
 	//Vector2 middle = { (player_pos.x + mouse.x) / 2, 0 };//p1
-	Vector2 direction = {1,1};
-	direction.x = (mouse.x - player_pos.x)/10;
-	direction.y = 13;
 	int direc_int = 1;
 	if (player.Return_Direc() == LEFT) {
 		direc_int = -1;
 	}
+
+	Vector2 direction = {1,1};
+	direction.x = (mouse.x - player_pos.x) / 10 - (10 * direc_int *-1 );
+	direction.y = 13;
+
 	
 	Vector2 pos = { player_pos.x - (100 * direc_int) ,player_pos.y - 120 };
 	float speed = 2;
@@ -122,7 +133,7 @@ void Base_Attack::Attack_(Player& player) {
 	Vector2 pos = { player_pos.x - (100 * direc_int) ,player_pos.y - 120 };
 
 	Vector2 direction = { 1,1 };
-	direction.x = (mouse.x - player_pos.x) / 10;
+	direction.x = (mouse.x - player_pos.x) / 10 - 10;
 	direction.y = 13;//경로 설정
 	
 	bullets.push_back(new Bullet_Mortar({ pos.x, pos.y }, direction));

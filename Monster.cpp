@@ -60,7 +60,7 @@ void update_monsters(float dt, Player& player) {
 			delete* mob;
 			mob = monsters.erase(mob);
 
-			std::cout << "Monster Update" << std::endl;
+			//std::cout << "Monster Update" << std::endl;
 		}
 		else {
 			++mob;
@@ -211,8 +211,6 @@ void Monster::Get_Damage(int damage) {
 
 bool Monster::is_dead() {
 	return m_state == DIE;
-	this->Get_Force({(float)50 * dir, 0 });
-	is_hit = true;
 }
 
 #pragma region Monster_Golam
@@ -681,7 +679,6 @@ void Monster_Fish::Attack_State(float dt, Player& player) {
 	if (m_state != ATTACK) {
 		return;
 	}
-	}	
 	//std::cout << "Monster Attack Player Fish s" << std::endl;
 	//std::cout << "Monster Attack Player Fish sadafda" << std::endl;
 	if (m_direc == RIGHT) {
@@ -948,8 +945,6 @@ void Monster_Dog::Draw_anime(float dt) {
 #pragma endregion
 
 
-
-
 #pragma region Monster_Gundam
 /// 
 Monster_Gundam::Monster_Gundam(Vector2 position, Direction direction)
@@ -1065,7 +1060,7 @@ void Monster_Gundam::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Gundam::Return_Rect() {
-	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y };
+	return { pos.x - size.x / 2, pos.y - size.y, (float)size.x-50, size.y };
 }
 
 void Monster_Gundam::Draw_anime(float dt) {

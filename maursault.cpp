@@ -47,7 +47,6 @@ int main()
 
         DrawRectangle(0, WINDOW_HEIGHT / 3 * 2+10, WINDOW_WIDTH, WINDOW_HEIGHT / 5 * 4, BLACK);
 
-
         player.Draw(dt);
         player.Update(dt);//플레이어
 

@@ -27,16 +27,13 @@ protected:
 	float is_hit;
 	Color hitcolor;
 
-	float attack_range;
-	double attack_coolTime;//공격 쿨타임
-	double attack_timer;//공격 타이머
-
-	float is_hit;
-	Color hitcolor;
-
 	bool ais_hit = false;
 	float ahit_timer = 0;
 	float ahit_during = 0.3;
+
+	float attack_range;
+	double attack_coolTime;//공격 쿨타임
+	double attack_timer;//공격 타이머
 
 	double anime_timer = 0;
 
@@ -56,14 +53,11 @@ public:
 	Vector2 Return_Pos();
 	Direction Return_Direc();
 	void Get_Force(Vector2 add_foce);
-	Direction Return_Direc();
 
 	void Get_Damage(int damage);
 
 	bool is_dead();
 
-	void Get_Damage(int damage);
-	
 	void Update(float dt, Player& player);
 
 	void Update_Ahit(float dt);

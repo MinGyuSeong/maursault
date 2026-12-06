@@ -53,7 +53,9 @@ Vector2_double Bullet::Unit_Vector(Vector2& direction) {
 void Bullet::isactive_false(){
 	isactive = false;
 }
-
+bool Bullet::Return_isactive() {
+	return isactive;
+}
 #pragma region immortar
 Bullet_Mortar::Bullet_Mortar(Vector2 pos, Vector2 direction):
 	Bullet(pos, direction) {
@@ -68,7 +70,7 @@ Bullet_Mortar::Bullet_Mortar(Vector2 pos, Vector2 direction):
 
 	this->is_boom = false;
 
-	this->morar_effect = { 100.0f, 1.0f };
+	this->morar_effect = { 0.0f, 1.0f };
 }
 
 Bullet_Mortar::~Bullet_Mortar() {
@@ -93,6 +95,12 @@ void Bullet_Mortar::Move(float dt) {
 
 //https://jgcoding.tistory.com/11
 void Bullet_Mortar::collision(Monster& monster) {
+	if (is_boom) {
+		collision_boom(monster);
+		return;
+	}
+	
+
 	Rectangle bullet_rect = { pos.x, pos.y, (float)size.x, (float)size.y };
 	Rectangle monster_rect = monster.Return_Rect();
 
@@ -114,16 +122,53 @@ void Bullet_Mortar::collision(Monster& monster) {
 }
 
 void Bullet_Mortar::boom(float dt) {
-	DrawCircle(pos.x, pos.y, morar_effect.size, BLUE);
-
+	//DrawCircle(pos.x, pos.y, morar_effect.size, BLUE);
+	morar_effect.size += 100 * dt;
+	DrawEllipseLines(pos.x, pos.y, morar_effect.size, morar_effect.size, BLUE);
+	DrawEllipseLines(pos.x, pos.y, morar_effect.size-1 , morar_effect.size-1, BLUE);
+	DrawEllipseLines(pos.x, pos.y, morar_effect.size - 2, morar_effect.size - 2, BLUE);
+	
 	morar_effect.time -= dt;
+	if (morar_effect.time <0) {
+		isactive = false;
+	}
 }
+void Bullet_Mortar::collision_boom(Monster& monster) {
+
+	Rectangle monster_rect = monster.Return_Rect();
+	bool col = false;
+	if(pos.x - morar_effect.size < monster_rect.x + monster_rect.width &&
+		pos.x + morar_effect.size > monster_rect.x &&
+		pos.y - morar_effect.size < monster_rect.y + monster_rect.height &&
+		pos.y + morar_effect.size > monster_rect.y)
+	{
+		col = true;
+	}
+
+	if (col) {
+		if (checkcol.find(&monster) != checkcol.end())
+		{
+			std::cout << "Bullet Attack Monster CoolTime" << std::endl;
+			return;
+		}
+		//if (pos.y<) {
+		//	boom();
+		//	return;
+		//}
+		is_boom = true;
+		checkcol.insert({ &monster, 0.1f });
+		monster.Get_Damage(atk);
+		std::cout << "Bullet Attack Monster" << std::endl;
+	}
+}
+
 
 void Bullet_Mortar::draw_bullet(float dt) {
 	if (!isactive) {
 		return;
 	}
-	DrawRectangle(pos.x, pos.y, size.x, size.y, BLACK);
+
+	DrawCircle(pos.x, pos.y, size.x, BLUE);
 }
 
 

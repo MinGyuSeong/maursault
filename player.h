@@ -5,13 +5,15 @@
 class Attack;
 class Base_Attack;
 class Push_Attack;
+class Bomb_Attack;	
 
 enum Player_Animation_State
 {
 	idle,
 	blink,
 	attack_mortar,
-	attack_push
+	attack_push,
+	attack_bomb
 };
 
 void LoadPlayer_Image();
@@ -47,6 +49,7 @@ private:
 	Attack* attack_null;
 	Base_Attack* base_attack;
 	Push_Attack* push_attack;
+	Bomb_Attack* bomb_attack;
 
 	Player_Animation_State anme_state;
 
