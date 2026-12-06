@@ -11,7 +11,7 @@ void LoadPlayer_Image() {
 }
 
 Player::Player()
-	:hp(100), maxhp(100), mp(100), atk(10), def(0), exp(0), level(0), p_direc(Direction::RIGHT)
+	:hp(10), maxhp(100), mp(100), atk(10), def(0), exp(0), level(0), p_direc(Direction::RIGHT)
 	, pos({ WINDOW_WIDTH / 2,WINDOW_HEIGHT / 2 +200}),
 	size{ 300,300 },
 	Texture_player(Texture_playerattack_blink){
@@ -34,7 +34,7 @@ void Player::Update(float dt) {
 	Input_Direction();
 	attack->Attack_Before(*this);
 	Input_Select_Weapon();
-	Player_Ui();
+	 Player_Ui();
 	Input_Attack();//에택 다양한 무기로 공격할 예정
 
 	//기초 미완
@@ -60,7 +60,7 @@ void Player::Draw(float dt) {
 		{ (float)anime_size.x / 2 ,(float)anime_size.y }, 0.0f, WHITE);
 
 	if (Get_Draw_Collider()) {
-		std::cout << "Draw_Collider player" << std::endl;
+		//std::cout << "Draw_Collider player" << std::endl;
 		DrawRectangleLinesEx(
 			{
 				pos.x - (float)anime_size.x / 2,
@@ -112,7 +112,6 @@ void Player::Input_Attack() {
 }
 #pragma endregion
 //
-
 Vector2 Player::Return_Pos() {
 	return pos;
 }
@@ -134,6 +133,7 @@ void Player::Get_Damage(int damage) {
 	}
 }
 /////////////////////////////////
+
 #pragma region anime
 void Player::Anmation_AD(float dt) {
 	double time = 0.3f;
