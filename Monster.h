@@ -69,6 +69,8 @@ public:
 	virtual void Die_State(float dt, Player& player);//hp<0 아무 행동도 하지 않음
 	virtual void Hit_State(float dt, Player& player);//맞았을때 행동
 
+	virtual void Stop_State(float dt, Player& player);//멈춤 상태
+
 	virtual void Attack_Player(float dt, Player& player);//Attack_State 플레이어를 공격
 
 	virtual void Draw_anime(float dt);
@@ -231,5 +233,96 @@ private:
 	virtual void Draw_anime(float dt) override;
 };
 
+class Monster_Fly : public Monster {
+public:
+	Monster_Fly(Vector2 position, Direction direction);
+	~Monster_Fly();
+private:
+	int anime_rotate;
+
+	Rectangle anime_cut;
+
+	Rectangle idle_img;//합체
+	//Rectangle bae_img;//가나디
+	//Rectangle attack_img;//가나디 공격
+	//Rectangle fly_img;//플라이몹
+
+
+	float zoom;
+	//
+	//virtual funition
+	virtual Rectangle Return_Rect() override;
+
+
+	virtual void MoveState(float dt, Player& player) override;
+	virtual void Attack_State(float dt, Player& player) override;
+	virtual void Die_State(float dt, Player& player) override;
+
+	virtual void Attack_Player(float dt, Player& player) override;
+
+	virtual void Hit_State(float dt, Player& player);
+
+	virtual void Draw_anime(float dt) override;
+};
+
+class Monster_Fly_1 : public Monster {
+public:
+	Monster_Fly_1(Vector2 position, Direction direction);
+	~Monster_Fly_1();
+private:
+	int anime_rotate;
+	Rectangle anime_cut;
+
+	Rectangle idle_img;
+
+	bool drop=false;
+	float zoom;
+	//virtual funition
+	virtual Rectangle Return_Rect() override;
+
+	virtual void MoveState(float dt, Player& player) override;
+	virtual void Attack_State(float dt, Player& player) override;
+	virtual void Die_State(float dt, Player& player) override;
+
+	virtual void Attack_Player(float dt, Player& player) override;
+
+	virtual void Stop_State(float dt, Player& player);
+
+	virtual void Hit_State(float dt, Player& player);
+
+	virtual void Draw_anime(float dt) override;
+};
+
+class Monster_Bae : public Monster {
+public:
+	Monster_Bae(Vector2 position, Direction direction);
+	~Monster_Bae();
+private:
+	int anime_rotate;
+
+	Rectangle anime_cut;
+
+	Rectangle idle_img;
+	Rectangle attack_img;
+	float zoom;
+
+	bool drop = false;
+	//
+	//virtual funition
+	virtual Rectangle Return_Rect() override;
+
+
+	virtual void MoveState(float dt, Player& player) override;
+	virtual void Attack_State(float dt, Player& player) override;
+	virtual void Die_State(float dt, Player& player) override;
+
+	virtual void Attack_Player(float dt, Player& player) override;
+
+
+	virtual void Stop_State(float dt, Player& player);
+	virtual void Hit_State(float dt, Player& player);
+
+	virtual void Draw_anime(float dt) override;
+};
 
 std::vector<Monster*> return_monsters();

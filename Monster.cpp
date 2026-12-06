@@ -11,6 +11,8 @@ Texture2D Texture_monster_Dog;
 Texture2D Texture_monster_Wizard;
 Texture2D Texture_monster_Golam;
 Texture2D Texture_monster_Gundam;
+Texture2D Texture_monster_Fly;
+Texture2D Texture_monster_Fly_1;
 
 void LoadMonster_Image() {
 	Texture_monsters = LoadTexture("monster.png");
@@ -19,12 +21,16 @@ void LoadMonster_Image() {
 	Texture_monster_Golam = LoadTexture("golam.png");
 
 	Texture_monster_Gundam = LoadTexture("Gundam.png");
+	Texture_monster_Fly = LoadTexture("Fly.png");
+	Texture_monster_Fly_1 = LoadTexture("after_fly.png");
 }
 
 std::vector<Monster*> monsters;
 enum Monster_type
 {
-	FISH
+	FISH,
+	FLY,
+	BAE
 };
 
 enum Monster_State
@@ -32,7 +38,8 @@ enum Monster_State
 	MOVE,
 	ATTACK,
 	DIE,
-	HIT
+	HIT,
+	STOP
 };
 
 struct Monster_spawn
@@ -108,17 +115,33 @@ void spawn_monster() {
 		Direction::RIGHT));
 	monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 },
 		Direction::LEFT));
-	//if (!monster_spawn.empty()) {
-	//	Monster_spawn monster =monster_spawn.back();
-	//	monster_spawn.pop_back();
-	//	monsters.push_back(new Monster_Fish(monster.pos, monster.dir));
-	//}
+
+	monsters.push_back(new Monster_Fly({ 0, WINDOW_HEIGHT / 2 },
+		Direction::RIGHT));
+	monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2},
+		Direction::LEFT));
+
+	if (!monster_spawn.empty()) {
+		Monster_spawn monster =monster_spawn.back();
+		monster_spawn.pop_back();
+		monsters.push_back(new Monster_Fish(monster.pos, monster.dir));
+
+		monsters.push_back(new Monster_Fly_1(monster.pos, monster.dir));
+		monsters.push_back(new Monster_Bae(monster.pos, monster.dir));
+	}
 }
 void spawn_monster2() {
 	if (!monster_spawn.empty()) {
 		Monster_spawn monster = monster_spawn.back();
 		monster_spawn.pop_back();
-		monsters.push_back(new Monster_Fish(monster.pos, monster.dir));
+		if (monster.type == Monster_type::FISH) {
+			monsters.push_back(new Monster_Fish(monster.pos, monster.dir));
+		}
+		else if (monster.type == Monster_type::FLY) {
+			monsters.push_back(new Monster_Fly_1(monster.pos, monster.dir));
+		} else if (monster.type == Monster_type::BAE) {
+			monsters.push_back(new Monster_Bae(monster.pos, monster.dir));
+		}
 	}
 }
 std::vector<Monster*> return_monsters() {
@@ -140,6 +163,7 @@ void Monster::MoveState(float dt, Player& player) {}
 void Monster::Attack_State(float dt, Player& player) {}
 void Monster::Die_State(float dt, Player& player) {}
 void Monster::Hit_State(float dt, Player& player) {}
+void Monster::Stop_State(float dt, Player& player) {}
 
 void Monster::Attack_Player(float dt, Player& player) {}
 
@@ -191,6 +215,10 @@ void Monster::Update_Ahit(float dt) {
 }
 
 void Monster::Get_Damage(int damage) {
+
+	if (m_state == STOP) {
+		return;
+	}
 	hp -= damage;
 
 	if (hp < 0) {
@@ -512,7 +540,7 @@ void Monster_Wizard::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Wizard::Return_Rect() {
-	return { pos.x - size.x / 2, pos.y - size.y, size.x - 50, size.y };
+	return { pos.x - size.x / 2, pos.y - size.y, size.x /8*7, size.y };
 }
 
 void Monster_Wizard::Draw_anime(float dt) {
@@ -1011,9 +1039,6 @@ void Monster_Dog::Draw_anime(float dt) {
 }
 #pragma endregion
 
-
-
-
 #pragma region Monster_Gundam
 /// 
 Monster_Gundam::Monster_Gundam(Vector2 position, Direction direction)
@@ -1028,7 +1053,7 @@ Monster_Gundam::Monster_Gundam(Vector2 position, Direction direction)
 	this->Texture_monster = Texture_monster_Gundam;
 
 	this->idle_img = { 80, 0, 200, 180 };
-	this->attack_img = { 260, 0, 330, 180 };
+	this->attack_img = { 260, 0, 265, 180 };
 
 	////////////
 	this->hp = max_hp;
@@ -1129,7 +1154,7 @@ void Monster_Gundam::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Gundam::Return_Rect() {
-	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y };
+	return { pos.x - size.x / 2 /9*7, pos.y - size.y, size.x/7*6, size.y};
 }
 
 void Monster_Gundam::Draw_anime(float dt) {
@@ -1232,10 +1257,653 @@ void Monster_Gundam::Draw_anime(float dt) {
 	if (Get_Draw_Collider()) {
 		DrawRectangleLinesEx(
 			{
+				pos.x - anime_size.x / 2 /9*7,
+				pos.y - anime_size.y ,
+				anime_size.x/7*6,
+				anime_size.y
+			}, 3, BLUE
+		);
+		DrawRectangleLinesEx(
+			Return_Rect(), 1, RED
+		);
+		DrawCircle(pos.x, pos.y,
+			10, RED);
+	}
+	anime_timer += dt;
+}
+#pragma endregion
+
+
+#pragma region Monster_Fly
+/// 
+Monster_Fly::Monster_Fly(Vector2 position, Direction direction)
+	:Monster(position, direction) {
+	this->max_hp = 130;
+	this->atk = 8;
+	this->speed = 300;
+
+	this->attack_range = 400;
+
+	this->Texture_monster = Texture_monster_Fly;
+
+	this->idle_img = { 15,45,195,316 };
+
+	////////////
+	this->hp = max_hp;
+	this->attack_timer = 0;
+	this->pos = position;
+	this->zoom = 2;
+	this->anime_cut = idle_img;
+	this->size = { anime_cut.width / zoom, anime_cut.height / zoom };
+
+	this->anime_size = size;
+	this->anime_rotate = 0;
+
+
+	this->m_direc = direction;
+	this->m_state = MOVE;
+}
+
+Monster_Fly::~Monster_Fly() {}
+
+
+void Monster_Fly::MoveState(float dt, Player& player) {
+	if (m_state != MOVE)
+	{
+		return;
+	}
+	if (m_direc == RIGHT) {
+		pos.x += speed * dt;
+	}
+	else {
+		pos.x -= speed * dt;
+	}
+
+	if (player.Return_Pos().x < pos.x + attack_range &&
+		player.Return_Pos().x > pos.x - attack_range) {
+		monster_spawn.push_back(Monster_spawn(FLY, pos, m_direc));  //플라이 위치맞춰서 생성
+		monster_spawn.push_back(Monster_spawn(BAE, pos, m_direc));  // 가나디 위치맞춰서 생성
+		m_state = DIE;
+	}
+}
+
+void Monster_Fly::Attack_State(float dt, Player& player) {
+	if (m_state != ATTACK)
+	{
+		return;
+	}
+}
+//주금
+void Monster_Fly::Hit_State(float dt, Player& player) {
+	if (m_state != HIT)
+	{
+		return;
+	}
+}
+
+void Monster_Fly::Die_State(float dt, Player& player) {
+	if (hp <= 0) {
+		m_state = DIE;
+	}
+}
+
+void Monster_Fly::Attack_Player(float dt, Player& player) {
+	return;
+}
+
+Rectangle Monster_Fly::Return_Rect() {
+	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y/8*7 };
+}
+
+void Monster_Fly::Draw_anime(float dt) {
+
+	int direction = 1;
+#pragma region anime
+	if (m_direc == RIGHT) {
+		direction = -1;
+	}
+
+	if (m_state == MOVE) {
+		if(m_direc==RIGHT)
+		{
+			anime_rotate = 8;
+		}
+		else {
+			anime_rotate = -8;
+		}
+	}
+	else if (m_state == HIT) {
+		if (m_direc == RIGHT) {
+			anime_rotate = -7;
+		}
+		else {
+			anime_rotate = 7;
+		}
+	}
+
+
+#pragma endregion
+
+	Color ahit_color = WHITE;
+	if (ais_hit) {
+		ahit_color = RED;
+	}
+	else {
+		ahit_color = WHITE;
+	}
+
+	DrawTexturePro(Texture_monster,
+		{
+			anime_cut.x ,
+			anime_cut.y,
+			anime_cut.width * direction,
+			anime_cut.height
+		},
+		{ pos.x, pos.y,
+		anime_size.x, anime_size.y },
+		{ anime_size.x / 2, anime_size.y },
+		anime_rotate, ahit_color);
+
+	if (Get_Draw_Collider()) {
+		DrawRectangleLinesEx(
+			{
 				pos.x - anime_size.x / 2,
 				pos.y - anime_size.y ,
 				anime_size.x,
-				anime_size.y
+				anime_size.y/8*7
+			}, 3, BLUE
+		);
+		DrawRectangleLinesEx(
+			Return_Rect(), 1, RED
+		);
+		DrawCircle(pos.x, pos.y,
+			10, RED);
+	}
+	anime_timer += dt;
+}
+#pragma endregion
+
+#pragma region Monster_Fly_1
+/// 
+Monster_Fly_1::Monster_Fly_1(Vector2 position, Direction direction)
+	:Monster(position, direction) {
+	this->max_hp = 130;
+	this->atk = 8;
+	this->speed = 300;
+
+	this->attack_range = 400;
+
+	this->Texture_monster = Texture_monster_Fly_1;
+	//15, 45, 195, 316   200,178,240,306   400,178, 230, 306
+	this->idle_img = { 15, 45, 195, 316 };
+
+	////////////
+	this->hp = max_hp;
+	this->attack_timer = 0;
+	this->pos = position;
+	this->zoom = 2;
+	this->anime_cut = idle_img;
+	this->size = { anime_cut.width / zoom, anime_cut.height / zoom };
+
+	this->anime_size = size;
+	this->anime_rotate = 0;
+
+
+	this->m_direc = direction;
+	this->m_state = MOVE;
+}
+
+Monster_Fly_1::~Monster_Fly_1() {}
+
+
+void Monster_Fly_1::MoveState(float dt, Player& player) {
+	if (m_state != MOVE)
+	{
+		return;
+	}
+	if (m_direc == RIGHT) {
+		pos.x += speed * dt;
+	}
+	else {
+		pos.x -= speed * dt;
+	}
+	if (player.Return_Pos().x < pos.x + attack_range &&
+		player.Return_Pos().x > pos.x - attack_range && drop==false) {
+		
+		m_state = STOP;
+	}
+}
+
+void Monster_Fly_1::Stop_State(float dt, Player& player) {
+	if (m_state != STOP)
+	{
+		return;
+	}
+}
+
+void Monster_Fly_1::Attack_State(float dt, Player& player) {
+	if (m_state != ATTACK)
+	{
+		return;
+	}
+}
+//주금
+void Monster_Fly_1::Hit_State(float dt, Player& player) {
+	if (m_state != HIT)
+	{
+		return;
+	}
+}
+
+
+
+void Monster_Fly_1::Die_State(float dt, Player& player) {
+	if (hp <= 0) {
+		m_state = DIE;
+	}
+}
+
+void Monster_Fly_1::Attack_Player(float dt, Player& player) {
+	return;
+}
+
+Rectangle Monster_Fly_1::Return_Rect() {
+	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y/2 };
+}
+
+void Monster_Fly_1::Draw_anime(float dt) {
+
+	int direction = 1;
+#pragma region anime
+	if (m_direc == RIGHT) {
+		direction = -1;
+	}
+
+	if (m_state == MOVE) {
+		if (m_direc == RIGHT)
+		{
+			anime_rotate = 8;
+		}
+		else {
+			anime_rotate = -8;
+		}
+	}
+	else if (m_state == HIT) {
+		if (m_direc == RIGHT) {
+			anime_rotate = -7;
+		}
+		else {
+			anime_rotate = 7;
+		}
+	}else if(m_state == STOP && drop==false) {
+		anime_rotate = 0;
+		
+		if (anime_timer > 1.2) {
+			drop = true;
+			m_state = MOVE;
+		}
+		else if (anime_timer < 0.2) {
+			pos.y += 5;
+			anime_size.y += 5;
+			if (m_direc == RIGHT) {
+				anime_rotate = 5;
+			}
+			else {
+				anime_rotate = -5;
+			}
+		}else if (anime_timer < 0.4) {
+			pos.y -= 8;
+			anime_size.y -= 8;
+			if (m_direc == RIGHT) {
+				anime_rotate = -2;
+			}
+			else {
+				anime_rotate = 2;
+			}
+		}
+		else if (anime_timer < 0.5) {
+			pos.y += 6;
+			anime_size.y += 6;
+			anime_rotate = 0;
+		}
+	}
+
+
+#pragma endregion
+
+	Color ahit_color = WHITE;
+	if (ais_hit) {
+		ahit_color = RED;
+	}
+	else {
+		ahit_color = WHITE;
+	}
+
+	DrawTexturePro(Texture_monster,
+		{
+			anime_cut.x ,
+			anime_cut.y,
+			anime_cut.width * direction,
+			anime_cut.height
+		},
+		{ pos.x, pos.y,
+		anime_size.x, anime_size.y },
+		{ anime_size.x / 2, anime_size.y },
+		anime_rotate, ahit_color);
+
+	if (Get_Draw_Collider()) {
+		DrawRectangleLinesEx(
+			{
+				pos.x - anime_size.x / 2,
+				pos.y - anime_size.y ,
+				anime_size.x,
+				anime_size.y/2
+			}, 3, BLUE
+		);
+		DrawRectangleLinesEx(
+			Return_Rect(), 1, RED
+		);
+		DrawCircle(pos.x, pos.y,
+			10, RED);
+	}
+	anime_timer += dt;
+}
+#pragma endregion
+
+#pragma region Monster_Bae
+/// 
+Monster_Bae::Monster_Bae(Vector2 position, Direction direction)
+	:Monster(position, direction) {
+	this->max_hp = 70;
+	this->atk = 5;
+	this->speed = 500;
+
+	this->attack_range = 80;
+	this->attack_coolTime = 0.3;
+
+	this->Texture_monster = Texture_monster_Fly_1;
+
+	this->idle_img = { 200,178,240,306 };
+	this->attack_img = { 400,178, 230, 306 };
+
+	////////////
+	this->hp = max_hp;
+	this->attack_timer = 0;
+	this->pos = position;
+	this->zoom = 2;
+	this->anime_cut = idle_img;
+	this->size = { anime_cut.width / zoom, anime_cut.height / zoom };
+
+	this->anime_size = size;
+	this->anime_rotate = 0;
+
+
+	this->m_direc = direction;
+	this->m_state = MOVE;
+}
+
+Monster_Bae::~Monster_Bae() {}
+
+
+void Monster_Bae::MoveState(float dt, Player& player) {
+	if (m_state != MOVE)
+	{
+		return;
+	}
+	if (m_direc == RIGHT) {
+		pos.x += speed * dt;
+	}
+	else {
+		pos.x -= speed * dt;
+	}
+	if (player.Return_Pos().x < pos.x + 400 &&
+		player.Return_Pos().x > pos.x - 400 && drop == false) {
+
+		m_state = STOP;
+	}
+
+	if (player.Return_Pos().x < pos.x + attack_range &&
+		player.Return_Pos().x > pos.x - attack_range&& drop == true) {
+		m_state = ATTACK;
+		attack_timer = attack_coolTime / 2;//선 공격 쿨타임
+
+		anime_cut = attack_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+	}
+	else {
+		anime_cut = idle_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+	}
+
+
+}
+
+void Monster_Bae::Stop_State(float dt, Player& player) {
+	if (m_state != STOP)
+	{
+		return;
+	}
+}
+
+void Monster_Bae::Attack_State(float dt, Player& player) {
+	if (m_state != ATTACK)
+	{
+		return;
+	}
+	if (player.Return_Pos().x > pos.x + attack_range ||
+		player.Return_Pos().x < pos.x - attack_range) {
+		m_state = MOVE;
+		anime_cut = idle_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+		attack_timer = 0;
+		return;
+	}
+
+	attack_timer += dt;
+
+	if (attack_timer < attack_coolTime / 2) {
+		anime_cut = idle_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+	}
+	else if (attack_timer < attack_coolTime * 0.8) {
+		anime_cut = attack_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+	}
+	else if (attack_timer >= attack_coolTime) {
+		attack_timer = 0;
+		Attack_Player(dt, player);
+		anime_cut = idle_img;
+		size = { anime_cut.width / zoom, anime_cut.height / zoom };
+		anime_size = size;
+	}
+}
+//주금
+void Monster_Bae::Hit_State(float dt, Player& player) {
+	if (m_state != HIT)
+	{
+		return;
+	}
+}
+
+
+
+void Monster_Bae::Die_State(float dt, Player& player) {
+	if (hp <= 0) {
+		m_state = DIE;
+	}
+}
+
+void Monster_Bae::Attack_Player(float dt, Player& player) {
+	Rectangle player_rect = player.Return_Rect();
+	Rectangle monster_rect = Return_Rect();
+
+	if (CheckCollisionRecs(player_rect, monster_rect)) {
+		player.Get_Damage(atk);
+		return;
+	}
+	attack_timer = 0;
+	return;
+}
+
+Rectangle Monster_Bae::Return_Rect() {
+	return { pos.x - size.x / 2, pos.y - size.y, size.x, size.y / 2 };
+}
+
+void Monster_Bae::Draw_anime(float dt) {
+
+	int direction = 1;
+#pragma region anime
+	if (m_direc == RIGHT) {
+		direction = -1;
+	}
+
+	if (m_state == MOVE) {
+		if (anime_timer < 0.2) {
+			anime_size.x = size.x;
+			anime_size.y = size.y;
+
+			if (m_direc == RIGHT) {
+				anime_rotate = -8;
+			}
+			else {
+				anime_rotate = 6;
+			}
+		}
+		else if (anime_timer < 0.4) {
+			if (anime_rotate == -2) {
+				anime_size.x = size.x;
+				anime_size.y = size.y;
+			}
+			if (m_direc == RIGHT) {
+				anime_rotate = 3;
+			}
+			else {
+				anime_rotate = -2;
+			}
+		}
+		else {
+			anime_timer = 0;
+		}
+
+		if (anime_timer > 0.35 && anime_timer < 0.4) {
+			anime_size.y -= 100 * dt;
+		}
+		if (anime_timer > 0.75 && anime_timer < 0.8) {
+			anime_size.y -= 100 * dt;
+		}
+	}
+
+	else if (m_state == STOP && drop == false) {
+		anime_rotate = 0;
+		pos.y += 3;
+
+		if (anime_timer > 1.65) {
+			drop = true;
+			m_state = MOVE;
+		}
+		else if (anime_timer < 0.2) {
+			anime_rotate += 2;
+		}
+		else if (anime_timer < 0.4) {
+			anime_rotate -= 4;
+		}
+		else if (anime_timer < 0.6) {
+			anime_rotate += 4;
+		}
+		else if (anime_timer < 0.8) {
+			anime_rotate -= 4;
+		}
+		else if (anime_timer < 1.0) {
+			anime_rotate += 4;
+		}
+		else if (anime_timer < 1.2) {
+			anime_rotate -= 4;
+		}
+		else if (anime_timer < 1.4) {
+			anime_rotate += 4;
+		}
+		else if (anime_timer < 1.6) {
+			anime_rotate -= 4;
+		}
+		else{
+			anime_rotate = 0;
+		}
+	}
+
+	else if (m_state == HIT) {
+		if (m_direc == RIGHT) {
+			anime_rotate = -17;
+		}
+		else {
+			anime_rotate = 17;
+		}
+	}
+	else if (m_state == ATTACK) {
+		//anime_rotate = 0;
+		anime_timer = 0;
+
+		//0.3 쿨타임 기준임
+		if (attack_timer < 0.2) {
+			anime_size.y -= 10;
+			if (m_direc == RIGHT) {
+				anime_rotate -= 2;
+			}
+			else {
+				anime_rotate += 2;
+			}
+		}
+		else if (attack_timer < 0.28) {
+			anime_size.y += 20;
+			if(m_direc==RIGHT) {
+				anime_rotate += 3;
+			}
+			else {
+				anime_rotate -= 3;
+			}
+		}
+		else {
+			anime_size.y = size.y;
+			anime_rotate = 0;
+		}
+
+	}
+
+
+
+#pragma endregion
+
+	Color ahit_color = WHITE;
+	if (ais_hit) {
+		ahit_color = RED;
+	}
+	else {
+		ahit_color = WHITE;
+	}
+
+	DrawTexturePro(Texture_monster,
+		{
+			anime_cut.x ,
+			anime_cut.y,
+			anime_cut.width * direction,
+			anime_cut.height
+		},
+		{ pos.x, pos.y,
+		anime_size.x, anime_size.y },
+		{ anime_size.x / 2, anime_size.y },
+		anime_rotate, ahit_color);
+
+	if (Get_Draw_Collider()) {
+		DrawRectangleLinesEx(
+			{
+				pos.x - anime_size.x / 2,
+				pos.y - anime_size.y ,
+				anime_size.x,
+				anime_size.y / 2
 			}, 3, BLUE
 		);
 		DrawRectangleLinesEx(
