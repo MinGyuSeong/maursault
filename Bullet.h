@@ -102,3 +102,4 @@ public:
 	virtual void collision(Monster& monster) override;
 	virtual void draw_bullet(float dt) override;
 };
+
