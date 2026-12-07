@@ -17,7 +17,6 @@ void LoadMonster_Image() {
 	Texture_monster_Dog = LoadTexture("dog.png");
 	Texture_monster_Wizard = LoadTexture("wizard.png");
 	Texture_monster_Golam = LoadTexture("golam.png");
-
 	Texture_monster_Gundam = LoadTexture("Gundam.png");
 }
 
@@ -85,6 +84,8 @@ void Monster::Update_Force(float dt) {
 	pos.x += get_force.x * dt;
 	get_force.x -= get_force.x / 50;
 }
+
+
 
 void spawn_monster() {
 	monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },
@@ -196,17 +197,21 @@ void Monster::Get_Damage(int damage) {
 	if (hp < 0) {
 		hp = 0;
 	}
-	int dir = 1;
-	if (m_direc == RIGHT) {
-		dir = -1;
-	}
-	this->Get_Force({ (float)50 * dir, 0 });
+
 	is_hit = true;
 
 	ais_hit = true;
 	ahit_timer = 0;
 
 	m_state = HIT;
+}
+
+void Monster::Base_KnockBack() {
+	int dir = 1;
+	if (m_direc == RIGHT) {
+		dir = -1;
+	}
+	this->Get_Force({ (float)50 * dir, 0 });
 }
 
 bool Monster::is_dead() {

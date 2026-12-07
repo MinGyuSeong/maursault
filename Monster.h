@@ -55,6 +55,7 @@ public:
 	void Get_Force(Vector2 add_foce);
 
 	void Get_Damage(int damage);
+	void Base_KnockBack();
 
 	bool is_dead();
 

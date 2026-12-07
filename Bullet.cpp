@@ -117,6 +117,7 @@ void Bullet_Mortar::collision(Monster& monster) {
 		is_boom = true;
 		checkcol.insert({ &monster, 0.1f });
 		monster.Get_Damage(atk);
+		monster.Base_KnockBack();
 		std::cout << "Bullet Attack Monster" << std::endl;
 	}
 }
@@ -158,6 +159,7 @@ void Bullet_Mortar::collision_boom(Monster& monster) {
 		is_boom = true;
 		checkcol.insert({ &monster, 0.1f });
 		monster.Get_Damage(atk);
+		monster.Base_KnockBack();
 		std::cout << "Bullet Attack Monster" << std::endl;
 	}
 }
@@ -204,7 +206,7 @@ void Bullet_Push::collision(Monster& monster) {
 		dir = -1;
 	}
 
-	Rectangle bullet_rect = { pos.x + dir*size.x, pos.y,
+	Rectangle bullet_rect = { pos.x + dir*size.x, pos.y+10,
 		(float)size.x, (float)size.y };
 
 	 dir = 1;
@@ -247,7 +249,7 @@ void Bullet_Push::draw_bullet(float dt) {
 		dir = -1;
 	}
 	//std::cout << "aa" << std::endl;
-	DrawRectangle(pos.x + dir * size.x, pos.y,
+	DrawRectangle(pos.x + dir * size.x, pos.y+10,
 		(float)size.x , (float)size.y,RED);
 }
 
@@ -296,7 +298,7 @@ void Bullet_Bomb::collision(Monster& monster) {
 		}
 		checkcol.insert({ &monster, 0.1f });
 		monster.Get_Damage(atk);
-
+		monster.Base_KnockBack();
 
 		std::cout << "Bullet PUSH Attack Monster" << std::endl;
 	}
