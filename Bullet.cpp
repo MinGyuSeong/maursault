@@ -1,4 +1,6 @@
 #include "Bullet.h"
+#include "Monster.h"
+
 Texture2D Texture_boom;
 void LoadBullet_Image() {
 	Texture_boom = LoadTexture("boooom.png");

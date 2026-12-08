@@ -1,4 +1,5 @@
 #include "Player.h"
+#include"Attack.h"
 
 Texture2D Texture_playeridle;
 Texture2D Texture_playerattack_motar;
@@ -38,6 +39,7 @@ void Player::Update(float dt) {
 	Input_Select_Weapon();
 	 Player_Ui();
 	Input_Attack();//에택 다양한 무기로 공격할 예정
+	Attack_cool(dt);
 
 	//기초 미완
 }

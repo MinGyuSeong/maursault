@@ -1,6 +1,6 @@
 #pragma once
 #include "Base_information.h"
-#include "Monster.h"
+
 
 class Monster;
 

@@ -1,7 +1,7 @@
 #ifndef MAURSAULT_PLAYER_H
 #define MAURSAULT_PLAYER_H
 #include "Base_information.h"
-#include"Attack.h"
+
 class Attack;
 class Base_Attack;
 class Push_Attack;

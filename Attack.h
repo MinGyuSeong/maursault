@@ -1,20 +1,32 @@
 #pragma once
 #include "Base_information.h"
-#include "Player.h"
-#include "Bullet.h"
+
 
 //class Player;
 
 class Player;
+void Attack_cool(float dt);
+
+struct Attack_cooltime {
+	float cooltime;
+	float maxcooltime;
+	int count;
+	int maxcount;
+
+	void Update(float dt);
+};
+
+//Attack_cooltime Base_Attack_cool = { 0, 1.0f, 0, 1 };
+//Attack_cooltime Push_Attack_cool = { 0, 1.0f, 0, 1 };
+//Attack_cooltime Bomb_Attack_cool = { 0, 1.0f, 0, 1 };
+//Attack_cooltime Plate_Attack_cool = { 0, 1.0f, 0, 1 };
 
 class Attack
 {
 public:
 	Attack(){}
 	~Attack(){}
-private:
 
-public:
 	virtual void Attack_Before(Player& player);//공격하기전 보여주는 ui 공격 마크
 	virtual void Attack_(Player& player);//플레이어에서 인풋시 실행 공격 (불렛 생성)
 	
