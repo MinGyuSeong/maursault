@@ -6,6 +6,7 @@ class Attack;
 class Base_Attack;
 class Push_Attack;
 class Bomb_Attack;	
+class Plate_Attack;
 
 enum Player_Animation_State
 {
@@ -13,7 +14,9 @@ enum Player_Animation_State
 	blink,
 	attack_mortar,
 	attack_push,
-	attack_bomb
+	attack_bomb,
+	attack_plate,
+
 };
 
 void LoadPlayer_Image();
@@ -50,6 +53,8 @@ private:
 	Base_Attack* base_attack;
 	Push_Attack* push_attack;
 	Bomb_Attack* bomb_attack;
+	Plate_Attack* plate_attack;
+
 
 	Player_Animation_State anme_state;
 

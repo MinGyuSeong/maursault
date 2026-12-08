@@ -25,6 +25,8 @@ Player::Player()
 	this->base_attack = new Base_Attack();
 	this->push_attack = new Push_Attack();
 	this->bomb_attack = new Bomb_Attack();
+	this->plate_attack = new Plate_Attack();
+
 	this->attack_null = new Attack();
 	this->hp = maxhp;
 	ChangeDirection = false;
@@ -107,6 +109,11 @@ void Player::Input_Select_Weapon() {
 		Texture_player = Texture_playerattack_motar;
 		attack = bomb_attack;
 		Animation_Change_state(attack_bomb);
+	}
+	if (IsKeyPressed(KEY_FOUR)) {
+		Texture_player = Texture_playerattack_motar;
+		attack = plate_attack;
+		Animation_Change_state(attack_plate);
 	}
 }
 

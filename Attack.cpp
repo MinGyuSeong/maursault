@@ -6,7 +6,6 @@ void draw_bullets(float dt) {
 		bullet->Draw(dt);
 	}
 }
-
 void update_bullets(float dt) {
 	for (auto bullet = bullets.begin(); bullet != bullets.end(); ) {
 		(*bullet)->Update(dt);
@@ -188,7 +187,7 @@ void Bomb_Attack::Attack_Before(Player& player) {
 
 	DrawLine(player.Return_Pos().x,
 		player.Return_Pos().y, 
-		10, player.Return_Pos().y, RED);
+		1980 * dir, player.Return_Pos().y, RED);
 }
 
 void Bomb_Attack::Attack_(Player& player) {
@@ -196,10 +195,34 @@ void Bomb_Attack::Attack_(Player& player) {
 	if (player.Return_Direc() == RIGHT) {
 		dir *= -1;
 	}
-	bullets.push_back(new Bullet_Mortar({ 
-		player.Return_Pos().x, player.Return_Pos().y - 300 }
+	bullets.push_back(new Bullet_Bomb({
+		player.Return_Pos().x, player.Return_Pos().y - 100 }
 	, { (float)dir, 0 }));
 }
+#pragma endregion
+
+#pragma region Attack_Before
 
 
+
+void Plate_Attack::Attack_Before(Player& player) {
+	float MouseX = GetMouseX();
+
+	//DrawLine(MouseX-100,
+	//	player.Return_Pos().y,
+	//	MouseX+100, player.Return_Pos().y, RED);
+	DrawRectangleLinesEx(
+		{ MouseX - 200, player.Return_Pos().y - 20,
+		(float)400, (float)20 }
+		, 3, RED
+	);
+}
+
+void Plate_Attack::Attack_(Player& player) {
+	float MouseX = GetMouseX();
+
+	bullets.push_back(new Bullet_Plate({
+		MouseX, player.Return_Pos().y -20  }
+	, { 0, 0 }));
+}
 #pragma endregion

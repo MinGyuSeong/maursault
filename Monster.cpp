@@ -46,11 +46,9 @@ void draw_monsters(float dt) {
 	for (auto monster : monsters) {
 		monster->Draw(dt);
 	}
-
 }
 
 void update_monsters(float dt, Player& player) {
-
 	for (auto mob = monsters.begin(); mob != monsters.end(); ) {
 		Monster* monster = *mob;
 		(*mob)->Update(dt, player);
@@ -144,6 +142,13 @@ void Monster::Hit_State(float dt, Player& player) {}
 void Monster::Attack_Player(float dt, Player& player) {}
 
 void Monster::Draw_anime(float dt) {}
+void Monster::Draw_hpuI() {
+	float hp_width = (float)hp / (float)max_hp * 98.0f;
+	DrawRectangle(pos.x, pos.y - size.y - 50, 100, 10, BLACK);
+	DrawRectangle(pos.x + 1, pos.y - size.y - 50 + 1, 98, 8, WHITE);
+	DrawRectangle(pos.x + 1, pos.y - size.y - 50 + 1, hp_width, 8, RED);
+}
+
 Rectangle Monster::Return_Rect() {
 	return { pos.x, pos.y, size.x, size.y };
 }
@@ -174,6 +179,7 @@ void Monster::Draw(float dt) {
 		return;
 	}
 	Draw_anime(dt);
+	Draw_hpuI();
 	//DrawRectangle(pos.x, pos.y, size_x, size_y, RED);
 }
 

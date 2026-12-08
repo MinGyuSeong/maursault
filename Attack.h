@@ -56,3 +56,14 @@ public:
 	virtual void Attack_Before(Player& player) override;
 	virtual void Attack_(Player& player) override;
 };
+
+class Plate_Attack : public Attack {
+public:			
+	Plate_Attack() {}
+	~Plate_Attack() {}
+private:
+
+public:
+	virtual void Attack_Before(Player& player) override;
+	virtual void Attack_(Player& player) override;
+};

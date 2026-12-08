@@ -72,7 +72,7 @@ public:
 
 	virtual void Attack_Player(float dt, Player& player);//Attack_State 플레이어를 공격
 	virtual void Draw_anime(float dt);
-
+	void Draw_hpuI();
 private:
 	void Update_Force(float dt);
 };

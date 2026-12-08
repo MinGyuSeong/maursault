@@ -24,15 +24,16 @@ int main()
     Texture2D buttonTexture = LoadTexture("./button.png");
     Texture2D creditTexture = LoadTexture("./cred.png");
 
-    bool showCredit = true;
+    bool showCredit = false;
     float creditTimer = 0.0f;
 
-    bool isTitle = true;
+    bool isTitle = false;
     float titleTimer = 0.0f;
-    bool showText = true;
+    bool showText = false;
 
     LoadPlayer_Image();
 	LoadMonster_Image();
+    LoadBullet_Image();
     
 	Player player;
 
@@ -68,11 +69,9 @@ int main()
         {
             titleTimer += dt;
          
-
             int posX = (WINDOW_WIDTH - titleTexture.width) / 2;
             int posY = (WINDOW_HEIGHT - titleTexture.height) / 2 - 100;
 
-           
             int keyX = (WINDOW_WIDTH - buttonTexture.width) / 2;
             int keyY = posY + titleTexture.height - 65;
             Rectangle startBtn = { (float)keyX, (float)keyY, (float)buttonTexture.width, (float)buttonTexture.height };
@@ -103,7 +102,7 @@ int main()
         }
 
         timer += GetFrameTime();
-		if (timer >=30) {
+		if (timer >=10) {
             //monsters.push_back(new Monster_Robot({ 0, WINDOW_HEIGHT / 2 + 200 },
             //    Direction::RIGHT));
             //monsters.push_back(new Monster_Robot({ 1980, WINDOW_HEIGHT / 2 + 200 },
