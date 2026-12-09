@@ -6,7 +6,6 @@
 //	LEFT
 //};
 Texture2D Texture_monsters;
-
 Texture2D Texture_monster_Dog;
 Texture2D Texture_monster_Wizard;
 Texture2D Texture_monster_Golam;
@@ -23,7 +22,11 @@ void LoadMonster_Image() {
 std::vector<Monster*> monsters;
 enum Monster_type
 {
-	FISH
+	Dog,
+	FISH,
+	Wizard,
+	Golam,
+	Gundam
 };
 
 enum Monster_State
@@ -39,6 +42,7 @@ struct Monster_spawn
 	Monster_type type;
 	Vector2 pos;
 	Direction dir;
+	float time = 0.0f;
 };
 static std::vector<Monster_spawn> monster_spawn;
 
@@ -62,6 +66,9 @@ void update_monsters(float dt, Player& player) {
 		else {
 			++mob;
 		}
+	}
+	if (monsters.empty()==true) {
+		std::cout << "All monsters are dead!" << std::endl;
 	}
 }
 
