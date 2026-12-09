@@ -10,7 +10,6 @@ class Plate_Attack;
 
 void Attack_cool(float dt);
 
-
 enum Player_Animation_State
 {
 	idle,
@@ -57,6 +56,8 @@ private:
 	double anime_time;
 	double anime_direc_time;
 
+	bool is_attack;
+
 	Direction p_direc;
 	Texture2D Texture_player;
 
@@ -80,6 +81,7 @@ private:
 
 	void Animation_Change_state(Player_Animation_State state);
 	void Player_Ui();
+	void Animation_Attack(float dt);
 public:
 	Vector2 Return_Pos();
 	Rectangle Return_Rect();
@@ -92,6 +94,7 @@ public:
 	void Draw(float dt);
 	void Get_Damage(int damage);
 };
+
 void AttackUI(Player& player);
 
 

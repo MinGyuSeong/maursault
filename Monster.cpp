@@ -28,7 +28,6 @@ enum Monster_type
 	Golam,
 	Gundam
 };
-
 enum Monster_State
 {
 	MOVE,
@@ -44,8 +43,9 @@ struct Monster_spawn
 	Direction dir;
 	float time = 0.0f;
 };
-static std::vector<Monster_spawn> monster_spawn;
 
+static std::vector<Monster_spawn> monster_spawn;
+static std::vector<Monster_spawn> monster_spawn_phase;
 void draw_monsters(float dt) {
 	for (auto monster : monsters) {
 		monster->Draw(dt);
@@ -72,27 +72,8 @@ void update_monsters(float dt, Player& player) {
 	}
 }
 
-void Monster::Get_Force(Vector2 add_force) {
-	get_force = add_force;
-}
-void Monster::Update_Force(float dt) {
-	if (abs(get_force.x) < 30) {
-		get_force.x = 0;
-		return;
-	}
-	if (m_direc == RIGHT) {
-		pos.x -= speed * dt;
-	}
-	else {
-		pos.x += speed * dt;
-	}
-	pos.x += get_force.x * dt;
-	get_force.x -= get_force.x / 50;
-}
-
-
-
 void spawn_monster() {
+
 	monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },
 		Direction::RIGHT));
 
@@ -180,6 +161,24 @@ void Monster::Update(float dt, Player& player) {
 	Update_Force(dt);
 	Update_Ahit(dt);
 }
+void Monster::Get_Force(Vector2 add_force) {
+	get_force = add_force;
+}
+void Monster::Update_Force(float dt) {
+	if (abs(get_force.x) < 30) {
+		get_force.x = 0;
+		return;
+	}
+	if (m_direc == RIGHT) {
+		pos.x -= speed * dt;
+	}
+	else {
+		pos.x += speed * dt;
+	}
+	pos.x += get_force.x * dt;
+	get_force.x -= get_force.x / 50;
+}
+
 void Monster::Draw(float dt) {
 	if (Monster_State::DIE == m_state) {
 		is_dead();

@@ -10,6 +10,10 @@ void spawn_monster();
 void spawn_monster2();
 void LoadMonster_Image();
 
+
+
+
+
 enum Monster_State;
 
 class Monster
@@ -231,5 +235,5 @@ private:
 	virtual void Draw_anime(float dt) override;
 };
 
-
 std::vector<Monster*> return_monsters();
+

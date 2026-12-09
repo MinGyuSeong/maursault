@@ -6,6 +6,7 @@
 #include "Monster.h"
 #include "Bullet.h"
 #include "Base_information.h"
+//#include "MonsterSpawn.h"
 //#include <windows.h>
 
 
@@ -18,11 +19,12 @@ int main()
     //윈도우 사이즈
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "My Game");
     //Load_image();
-    //ToggleFullscreen();
+    ToggleFullscreen();
 	
     Texture2D titleTexture = LoadTexture("./maursault.png");
     Texture2D buttonTexture = LoadTexture("./button.png");
     Texture2D creditTexture = LoadTexture("./cred.png");
+    Texture2D BackTexture = LoadTexture("back.png");
 
     bool showCredit = false;
     float creditTimer = 0.0f;
@@ -43,12 +45,12 @@ int main()
 
     while (!WindowShouldClose())
     {
+
         float dt = GetFrameTime();
 
         if (showCredit)
         {
             creditTimer += dt;
-
             if (creditTimer >= 2.0f)
             {
                 showCredit = false;
@@ -97,6 +99,10 @@ int main()
                 DrawTexture(buttonTexture, keyX, keyY, WHITE);
             }*/
 
+     
+
+            
+
             EndDrawing();
             continue;
         }
@@ -114,7 +120,10 @@ int main()
 
         BeginDrawing();
         ClearBackground(RAYWHITE);
-
+        DrawTexturePro(BackTexture,
+            { 0, 0, (float)BackTexture.width, (float)BackTexture.height },
+            { -20, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT },
+            { 0, 0 }, 0.0f, WHITE);
         DrawRectangle(0, WINDOW_HEIGHT / 3 * 2+10, WINDOW_WIDTH, WINDOW_HEIGHT / 5 * 4, BLACK);
 
         player.Draw(dt);

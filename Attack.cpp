@@ -27,15 +27,6 @@ void collision_bullets(Monster& monster) {
 		bullet->collision(monster);
 	}
 }
-
-
-
-
-
-
-
-
-
 ///main에서 실행됨  
 
 
