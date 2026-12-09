@@ -1,4 +1,6 @@
 #include "Attack.h"
+#include "Player.h"
+#include "Bullet.h"
 
 std::vector<Bullet*> bullets;
 void draw_bullets(float dt) {
@@ -6,10 +8,17 @@ void draw_bullets(float dt) {
 		bullet->Draw(dt);
 	}
 }
-
 void update_bullets(float dt) {
-	for (auto bullet : bullets) {
-		bullet->Update(dt);
+	for (auto bullet = bullets.begin(); bullet != bullets.end(); ) {
+		(*bullet)->Update(dt);
+
+		if (!(*bullet)->Return_isactive()) {
+			delete* bullet;
+			bullet = bullets.erase(bullet);
+		}
+		else {
+			++bullet;
+		}
 	}
 }
 
@@ -19,7 +28,16 @@ void collision_bullets(Monster& monster) {
 	}
 }
 
+
+
+
+
+
+
+
+
 ///main에서 실행됨  
+
 
 void Attack::Attack_Before(Player& player) {
 
@@ -44,14 +62,17 @@ void Attack::Attack_(Player& player) {
 void Base_Attack::Attack_Before(Player& player) {
 	Vector2 mouse = {GetMouseX(),  player.Return_Pos().y};
 	Vector2 player_pos = player.Return_Pos();
+
 	//Vector2 middle = { (player_pos.x + mouse.x) / 2, 0 };//p1
-	Vector2 direction = {1,1};
-	direction.x = (mouse.x - player_pos.x)/10;
-	direction.y = 13;
 	int direc_int = 1;
 	if (player.Return_Direc() == LEFT) {
 		direc_int = -1;
 	}
+
+	Vector2 direction = {1,1};
+	direction.x = (mouse.x - player_pos.x) / 10 - (10 * direc_int *-1 );
+	direction.y = 13;
+
 	
 	Vector2 pos = { player_pos.x - (100 * direc_int) ,player_pos.y - 120 };
 	float speed = 2;
@@ -122,7 +143,7 @@ void Base_Attack::Attack_(Player& player) {
 	Vector2 pos = { player_pos.x - (100 * direc_int) ,player_pos.y - 120 };
 
 	Vector2 direction = { 1,1 };
-	direction.x = (mouse.x - player_pos.x) / 10;
+	direction.x = (mouse.x - player_pos.x) / 10 - 10;
 	direction.y = 13;//경로 설정
 	
 	bullets.push_back(new Bullet_Mortar({ pos.x, pos.y }, direction));
@@ -177,7 +198,7 @@ void Bomb_Attack::Attack_Before(Player& player) {
 
 	DrawLine(player.Return_Pos().x,
 		player.Return_Pos().y, 
-		10, player.Return_Pos().y, RED);
+		1980 * dir, player.Return_Pos().y, RED);
 }
 
 void Bomb_Attack::Attack_(Player& player) {
@@ -185,10 +206,34 @@ void Bomb_Attack::Attack_(Player& player) {
 	if (player.Return_Direc() == RIGHT) {
 		dir *= -1;
 	}
-	bullets.push_back(new Bullet_Mortar({ 
-		player.Return_Pos().x, player.Return_Pos().y - 300 }
+	bullets.push_back(new Bullet_Bomb({
+		player.Return_Pos().x, player.Return_Pos().y - 100 }
 	, { (float)dir, 0 }));
 }
+#pragma endregion
+
+#pragma region Attack_Before
 
 
+
+void Plate_Attack::Attack_Before(Player& player) {
+	float MouseX = GetMouseX();
+
+	//DrawLine(MouseX-100,
+	//	player.Return_Pos().y,
+	//	MouseX+100, player.Return_Pos().y, RED);
+	DrawRectangleLinesEx(
+		{ MouseX - 200, player.Return_Pos().y - 20,
+		(float)400, (float)20 }
+		, 3, RED
+	);
+}
+
+void Plate_Attack::Attack_(Player& player) {
+	float MouseX = GetMouseX();
+
+	bullets.push_back(new Bullet_Plate({
+		MouseX, player.Return_Pos().y -20  }
+	, { 0, 0 }));
+}
 #pragma endregion

@@ -6,7 +6,6 @@
 //	LEFT
 //};
 Texture2D Texture_monsters;
-
 Texture2D Texture_monster_Dog;
 Texture2D Texture_monster_Wizard;
 Texture2D Texture_monster_Golam;
@@ -19,7 +18,6 @@ void LoadMonster_Image() {
 	Texture_monster_Dog = LoadTexture("dog.png");
 	Texture_monster_Wizard = LoadTexture("wizard.png");
 	Texture_monster_Golam = LoadTexture("golam.png");
-
 	Texture_monster_Gundam = LoadTexture("Gundam.png");
 	Texture_monster_Fly = LoadTexture("Fly.png");
 	Texture_monster_Fly_1 = LoadTexture("after_fly.png");
@@ -30,7 +28,12 @@ enum Monster_type
 {
 	FISH,
 	FLY,
-	BAE
+	BAE,
+	Dog,
+	FISH,
+	Wizard,
+	Golam,
+	Gundam
 };
 
 enum Monster_State
@@ -47,6 +50,7 @@ struct Monster_spawn
 	Monster_type type;
 	Vector2 pos;
 	Direction dir;
+	float time = 0.0f;
 };
 
 static std::vector<Monster_spawn> monster_spawn;
@@ -55,11 +59,9 @@ void draw_monsters(float dt) {
 	for (auto monster : monsters) {
 		monster->Draw(dt);
 	}
-
 }
 
 void update_monsters(float dt, Player& player) {
-
 	for (auto mob = monsters.begin(); mob != monsters.end(); ) {
 		Monster* monster = *mob;
 		(*mob)->Update(dt, player);
@@ -68,11 +70,14 @@ void update_monsters(float dt, Player& player) {
 			delete* mob;
 			mob = monsters.erase(mob);
 
-			std::cout << "Monster Update" << std::endl;
+			//std::cout << "Monster Update" << std::endl;
 		}
 		else {
 			++mob;
 		}
+	}
+	if (monsters.empty()==true) {
+		std::cout << "All monsters are dead!" << std::endl;
 	}
 }
 
@@ -93,6 +98,8 @@ void Monster::Update_Force(float dt) {
 	pos.x += get_force.x * dt;
 	get_force.x -= get_force.x / 50;
 }
+
+
 
 void spawn_monster() {
 	monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },
@@ -169,6 +176,13 @@ void Monster::Stop_State(float dt, Player& player) {}
 void Monster::Attack_Player(float dt, Player& player) {}
 
 void Monster::Draw_anime(float dt) {}
+void Monster::Draw_hpuI() {
+	float hp_width = (float)hp / (float)max_hp * 98.0f;
+	DrawRectangle(pos.x, pos.y - size.y - 50, 100, 10, BLACK);
+	DrawRectangle(pos.x + 1, pos.y - size.y - 50 + 1, 98, 8, WHITE);
+	DrawRectangle(pos.x + 1, pos.y - size.y - 50 + 1, hp_width, 8, RED);
+}
+
 Rectangle Monster::Return_Rect() {
 	return { pos.x, pos.y, size.x, size.y };
 }
@@ -198,6 +212,7 @@ void Monster::Draw(float dt) {
 		return;
 	}
 	Draw_anime(dt);
+	Draw_hpuI();
 	//DrawRectangle(pos.x, pos.y, size_x, size_y, RED);
 }
 
@@ -225,17 +240,21 @@ void Monster::Get_Damage(int damage) {
 	if (hp < 0) {
 		hp = 0;
 	}
-	int dir = 1;
-	if (m_direc == RIGHT) {
-		dir = -1;
-	}
-	this->Get_Force({ (float)50 * dir, 0 });
+
 	is_hit = true;
 
 	ais_hit = true;
 	ahit_timer = 0;
 
 	m_state = HIT;
+}
+
+void Monster::Base_KnockBack() {
+	int dir = 1;
+	if (m_direc == RIGHT) {
+		dir = -1;
+	}
+	this->Get_Force({ (float)50 * dir, 0 });
 }
 
 bool Monster::is_dead() {
@@ -1039,6 +1058,7 @@ void Monster_Dog::Draw_anime(float dt) {
 	anime_timer += dt;
 }
 #pragma endregion
+
 
 #pragma region Monster_Gundam
 /// 

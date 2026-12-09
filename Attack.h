@@ -1,20 +1,19 @@
 #pragma once
 #include "Base_information.h"
-#include "Player.h"
-#include "Bullet.h"
+
 
 //class Player;
 
 class Player;
+
+
 
 class Attack
 {
 public:
 	Attack(){}
 	~Attack(){}
-private:
 
-public:
 	virtual void Attack_Before(Player& player);//공격하기전 보여주는 ui 공격 마크
 	virtual void Attack_(Player& player);//플레이어에서 인풋시 실행 공격 (불렛 생성)
 	
@@ -50,6 +49,17 @@ class Bomb_Attack: public Attack {
 public:
 	Bomb_Attack() {}
 	~Bomb_Attack() {}
+private:
+
+public:
+	virtual void Attack_Before(Player& player) override;
+	virtual void Attack_(Player& player) override;
+};
+
+class Plate_Attack : public Attack {
+public:			
+	Plate_Attack() {}
+	~Plate_Attack() {}
 private:
 
 public:

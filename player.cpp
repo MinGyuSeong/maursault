@@ -1,4 +1,5 @@
 #include "Player.h"
+#include"Attack.h"
 
 Texture2D Texture_playeridle;
 Texture2D Texture_playerattack_motar;
@@ -9,6 +10,80 @@ void LoadPlayer_Image() {
 	Texture_playerattack_motar = LoadTexture("player_motar.png");
 	Texture_playerattack_blink = LoadTexture("blink.png");
 }
+
+Attack_cooltime Base_Attack_cool = { 50.0f, 3.0f, 10, 10 };
+Attack_cooltime Bomb_Attack_cool = { 50.0f, 4.0f, 5, 5 };
+Attack_cooltime Push_Attack_cool = { 50.0f, 5.0f, 2, 2 };
+Attack_cooltime Plate_Attack_cool = { 50.0f, 9.0f, 1, 1 };
+
+#define UI_SIZE1 100
+#define UI_SIZE2 6
+#define Y_POS  WINDOW_HEIGHT / 5 * 4
+void AttackUI(Player& player) {
+	float fir_rec = UI_SIZE1 ;
+	float sec_rec = UI_SIZE1 + UI_SIZE2*2;
+
+	Color outui_color1 = WHITE;
+	Color outui_color2 = WHITE;
+	Color outui_color3 = WHITE;
+	Color outui_color4 = WHITE;
+
+
+	if (player.Return_Animation_State() == attack_mortar) {
+		outui_color1 = RED;
+	}
+	if (player.Return_Animation_State() == attack_bomb) {
+		outui_color2 = RED;
+	}
+	if (player.Return_Animation_State() == attack_push) {
+		outui_color3 = RED;
+	}
+	if (player.Return_Animation_State() == attack_plate) {
+		outui_color4 = RED;
+	}
+
+	DrawRectangle(WINDOW_WIDTH / 5, Y_POS, sec_rec, sec_rec, outui_color1);
+	DrawRectangle(WINDOW_WIDTH / 5 * 2, Y_POS, sec_rec, sec_rec, outui_color2);
+	DrawRectangle(WINDOW_WIDTH / 5 * 3, Y_POS, sec_rec, sec_rec, outui_color3);
+	DrawRectangle(WINDOW_WIDTH / 5 * 4, Y_POS, sec_rec, sec_rec, outui_color4);
+
+	DrawRectangle(WINDOW_WIDTH/5 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
+	DrawRectangle(WINDOW_WIDTH / 5 *2 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
+	DrawRectangle(WINDOW_WIDTH / 5 *3 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
+	DrawRectangle(WINDOW_WIDTH / 5 *4 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
+
+	DrawRectangle(WINDOW_WIDTH / 5 + UI_SIZE2, Y_POS + UI_SIZE2, Base_Attack_cool.cooltime / Base_Attack_cool.maxcooltime * fir_rec, fir_rec, {0,0,0,200});
+	DrawRectangle(WINDOW_WIDTH / 5 * 2 + UI_SIZE2 , Y_POS + UI_SIZE2, Bomb_Attack_cool.cooltime / Bomb_Attack_cool.maxcooltime * fir_rec, fir_rec, { 0,0,0,200 });
+	DrawRectangle(WINDOW_WIDTH / 5 * 3 + UI_SIZE2 , Y_POS + UI_SIZE2 , Push_Attack_cool.cooltime / Push_Attack_cool.maxcooltime * fir_rec, fir_rec, { 0,0,0,200 });
+	DrawRectangle(WINDOW_WIDTH / 5 * 4 + UI_SIZE2 , Y_POS + UI_SIZE2 , Plate_Attack_cool.cooltime / Plate_Attack_cool.maxcooltime * fir_rec, fir_rec, { 0,0,0,200 });
+
+	DrawText(TextFormat("%d", Base_Attack_cool.count), WINDOW_WIDTH / 5 + fir_rec-30, Y_POS + 10, 30, WHITE);
+	DrawText(TextFormat("%d", Bomb_Attack_cool.count), WINDOW_WIDTH / 5 * 2 + fir_rec-30, Y_POS + 10, 30, WHITE);
+	DrawText(TextFormat("%d", Push_Attack_cool.count), WINDOW_WIDTH / 5 * 3 + fir_rec-30, Y_POS + 10, 30, WHITE);
+	DrawText(TextFormat("%d", Plate_Attack_cool.count), WINDOW_WIDTH / 5 * 4 + fir_rec-30, Y_POS + 10, 30, WHITE);
+}
+
+void Attack_cooltime::Update(float dt) {
+	if (count >= maxcount) {
+		count = maxcount;
+		cooltime = maxcooltime;
+		return;
+	}
+	cooltime -= dt;
+	if (cooltime < 0) {
+		cooltime = maxcooltime;
+		count += 1;
+	}
+}
+
+
+void Attack_cool(float dt) {
+	Base_Attack_cool.Update(dt);
+	Push_Attack_cool.Update(dt);
+	Bomb_Attack_cool.Update(dt);
+	Plate_Attack_cool.Update(dt);
+}
+
 
 Player::Player()
 	:hp(10), maxhp(100), mp(100), atk(10), def(0), exp(0), level(0), p_direc(Direction::RIGHT)
@@ -24,8 +99,10 @@ Player::Player()
 	
 	this->base_attack = new Base_Attack();
 	this->push_attack = new Push_Attack();
-	this->attack_null = new Attack();
+	this->bomb_attack = new Bomb_Attack();
+	this->plate_attack = new Plate_Attack();
 
+	this->attack_null = new Attack();
 	this->hp = maxhp;
 	ChangeDirection = false;
 }
@@ -36,6 +113,7 @@ void Player::Update(float dt) {
 	Input_Select_Weapon();
 	 Player_Ui();
 	Input_Attack();//에택 다양한 무기로 공격할 예정
+	Attack_cool(dt);
 
 	//기초 미완
 }
@@ -100,15 +178,53 @@ void Player::Input_Select_Weapon() {
 	}
 	if (IsKeyPressed(KEY_TWO)) {
 		Texture_player = Texture_playerattack_motar;
+		attack = bomb_attack;
+		Animation_Change_state(attack_bomb);
+	}
+	if (IsKeyPressed(KEY_THREE)) {
+		Texture_player = Texture_playerattack_motar;
 		attack = push_attack;
 		Animation_Change_state(attack_push);
+	}
+	if (IsKeyPressed(KEY_FOUR)) {
+		Texture_player = Texture_playerattack_motar;
+		attack = plate_attack;
+		Animation_Change_state(attack_plate);
 	}
 }
 
 void Player::Input_Attack() {   
-	if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
-		attack->Attack_(*this);
-	}//공격 실행 attack을 실행
+	//cool
+	if (!IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+		return;
+	}
+	if (anme_state == attack_mortar) {
+		if (Base_Attack_cool.count <= 0) {
+			return;
+		}
+		Base_Attack_cool.count -= 1;
+	}
+	if (anme_state == attack_push) {
+		if (Push_Attack_cool.count <= 0) {
+			return;
+		}
+		Push_Attack_cool.count -= 1;
+	}
+	if (anme_state == attack_bomb) {
+		if (Bomb_Attack_cool.count <= 0) {
+			return;
+		}
+		Bomb_Attack_cool.count -= 1;
+	}
+	if (anme_state == attack_plate) {
+		if (Plate_Attack_cool.count <= 0) {
+			return;
+		}
+		Plate_Attack_cool.count -= 1;
+	}
+	//
+	attack->Attack_(*this);
+//공격 실행 attack을 실행
 }
 #pragma endregion
 //
@@ -117,6 +233,9 @@ Vector2 Player::Return_Pos() {
 }
 Direction Player::Return_Direc() {
 	return p_direc;
+}
+Player_Animation_State Player::Return_Animation_State() {
+	return anme_state;
 }
 Rectangle Player::Return_Rect() {
 	//DrawRectangle(pos.x - (float)size_x / 2, pos.y - (float)size_y,

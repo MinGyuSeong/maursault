@@ -25,16 +25,13 @@ protected:
 
 	float speed;
 
-	float attack_range;
-	double attack_coolTime;//공격 쿨타임
-	double attack_timer;//공격 타이머
-
-	float is_hit;
-	Color hitcolor;
-
 	bool ais_hit = false;
 	float ahit_timer = 0;
 	float ahit_during = 0.3;
+
+	float attack_range;
+	double attack_coolTime;//공격 쿨타임
+	double attack_timer;//공격 타이머
 
 	double anime_timer = 0;
 
@@ -52,9 +49,9 @@ public:
 	virtual Rectangle Return_Rect();
 	Vector2 Return_Pos();
 	void Get_Force(Vector2 add_foce);
-	Direction Return_Direc();
 
 	void Get_Damage(int damage);
+	void Base_KnockBack();
 
 	bool is_dead();
 
@@ -74,7 +71,7 @@ public:
 	virtual void Attack_Player(float dt, Player& player);//Attack_State 플레이어를 공격
 
 	virtual void Draw_anime(float dt);
-
+	void Draw_hpuI();
 private:
 	void Update_Force(float dt);
 };

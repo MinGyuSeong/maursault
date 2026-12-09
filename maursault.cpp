@@ -19,20 +19,90 @@ int main()
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "My Game");
     //Load_image();
     //ToggleFullscreen();
-	LoadPlayer_Image();
+	
+    Texture2D titleTexture = LoadTexture("./maursault.png");
+    Texture2D buttonTexture = LoadTexture("./button.png");
+    Texture2D creditTexture = LoadTexture("./cred.png");
+
+    bool showCredit = false;
+    float creditTimer = 0.0f;
+
+    bool isTitle = false;
+    float titleTimer = 0.0f;
+    bool showText = false;
+
+    LoadPlayer_Image();
 	LoadMonster_Image();
+    LoadBullet_Image();
     
 	Player player;
 
-    SetTargetFPS(SET_FrameRate);
+    SetTargetFPS(SET_FrameRate);    
 
     double timer = 30;
 
     while (!WindowShouldClose())
     {
         float dt = GetFrameTime();
+
+        if (showCredit)
+        {
+            creditTimer += dt;
+
+            if (creditTimer >= 2.0f)
+            {
+                showCredit = false;
+            }
+
+            BeginDrawing();
+            ClearBackground(WHITE);
+
+            int creditX = (WINDOW_WIDTH - creditTexture.width) / 2;
+            int creditY = (WINDOW_HEIGHT - creditTexture.height) / 2;
+            DrawTexture(creditTexture, creditX, creditY, WHITE);
+
+            EndDrawing();
+            continue;
+        }
+
+        if (isTitle)
+        {
+            titleTimer += dt;
+         
+            int posX = (WINDOW_WIDTH - titleTexture.width) / 2;
+            int posY = (WINDOW_HEIGHT - titleTexture.height) / 2 - 100;
+
+            int keyX = (WINDOW_WIDTH - buttonTexture.width) / 2;
+            int keyY = posY + titleTexture.height - 65;
+            Rectangle startBtn = { (float)keyX, (float)keyY, (float)buttonTexture.width, (float)buttonTexture.height };
+
+            
+            Vector2 mousePos = GetMousePosition();
+            bool isClicked = CheckCollisionPointRec(mousePos, startBtn) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+
+            if (isClicked)
+            {
+                isTitle = false;
+                timer = 0;
+            }
+
+            BeginDrawing();
+            ClearBackground(WHITE);
+
+            DrawTexture(titleTexture, posX, posY, WHITE);
+            DrawTexture(buttonTexture, keyX, keyY, WHITE);
+
+            /*if (showText)
+            {
+                DrawTexture(buttonTexture, keyX, keyY, WHITE);
+            }*/
+
+            EndDrawing();
+            continue;
+        }
+
         timer += GetFrameTime();
-		if (timer >=30) {
+		if (timer >=10) {
             //monsters.push_back(new Monster_Robot({ 0, WINDOW_HEIGHT / 2 + 200 },
             //    Direction::RIGHT));
             //monsters.push_back(new Monster_Robot({ 1980, WINDOW_HEIGHT / 2 + 200 },
@@ -46,7 +116,6 @@ int main()
         ClearBackground(RAYWHITE);
 
         DrawRectangle(0, WINDOW_HEIGHT / 3 * 2+10, WINDOW_WIDTH, WINDOW_HEIGHT / 5 * 4, BLACK);
-
 
         player.Draw(dt);
         player.Update(dt);//플레이어
@@ -66,6 +135,8 @@ int main()
         draw_bullets(dt);
         update_bullets(dt);//총알
         
+        AttackUI(player);
+
         EndDrawing();
 
         if (IsKeyPressed(KEY_F1)) {

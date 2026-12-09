@@ -1,18 +1,35 @@
 #ifndef MAURSAULT_PLAYER_H
 #define MAURSAULT_PLAYER_H
 #include "Base_information.h"
-#include"Attack.h"
+
 class Attack;
 class Base_Attack;
 class Push_Attack;
+class Bomb_Attack;	
+class Plate_Attack;
+
+void Attack_cool(float dt);
+
 
 enum Player_Animation_State
 {
 	idle,
 	blink,
 	attack_mortar,
-	attack_push
+	attack_push,
+	attack_bomb,
+	attack_plate,
 };
+
+struct Attack_cooltime {
+	float cooltime;
+	float maxcooltime;
+	int count;
+	int maxcount;
+
+	void Update(float dt);
+};
+
 
 void LoadPlayer_Image();
 
@@ -47,6 +64,9 @@ private:
 	Attack* attack_null;
 	Base_Attack* base_attack;
 	Push_Attack* push_attack;
+	Bomb_Attack* bomb_attack;
+	Plate_Attack* plate_attack;
+
 
 	Player_Animation_State anme_state;
 
@@ -64,6 +84,7 @@ public:
 	Vector2 Return_Pos();
 	Rectangle Return_Rect();
 	Direction Return_Direc();
+	Player_Animation_State Return_Animation_State();
 
 	///
 
@@ -71,6 +92,7 @@ public:
 	void Draw(float dt);
 	void Get_Damage(int damage);
 };
+void AttackUI(Player& player);
 
 
 //class Attak
