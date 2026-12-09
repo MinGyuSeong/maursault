@@ -17,7 +17,6 @@ public:
 	virtual void Attack_Before(Player& player);//공격하기전 보여주는 ui 공격 마크
 	virtual void Attack_(Player& player);//플레이어에서 인풋시 실행 공격 (불렛 생성)
 	
-	
 	void update(Player& player);
 	void draw();//만들어 놓고 안씀 
 };

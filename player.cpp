@@ -4,11 +4,15 @@
 Texture2D Texture_playeridle;
 Texture2D Texture_playerattack_motar;
 Texture2D Texture_playerattack_blink;
+Texture2D Texture_playerattack_push1;
+Texture2D Texture_playerattack_push2;
 
 void LoadPlayer_Image() {
 	Texture_playeridle = LoadTexture("player.png");
 	Texture_playerattack_motar = LoadTexture("player_motar.png");
 	Texture_playerattack_blink = LoadTexture("blink.png");
+	Texture_playerattack_push1 = LoadTexture("playerwizard1.png");
+	Texture_playerattack_push2 = LoadTexture("playerwizard2.png");
 }
 
 Attack_cooltime Base_Attack_cool = { 50.0f, 3.0f, 10, 10 };
@@ -19,6 +23,7 @@ Attack_cooltime Plate_Attack_cool = { 50.0f, 9.0f, 1, 1 };
 #define UI_SIZE1 100
 #define UI_SIZE2 6
 #define Y_POS  WINDOW_HEIGHT / 5 * 4
+
 void AttackUI(Player& player) {
 	float fir_rec = UI_SIZE1 ;
 	float sec_rec = UI_SIZE1 + UI_SIZE2*2;
@@ -27,7 +32,6 @@ void AttackUI(Player& player) {
 	Color outui_color2 = WHITE;
 	Color outui_color3 = WHITE;
 	Color outui_color4 = WHITE;
-
 
 	if (player.Return_Animation_State() == attack_mortar) {
 		outui_color1 = RED;
@@ -47,7 +51,7 @@ void AttackUI(Player& player) {
 	DrawRectangle(WINDOW_WIDTH / 5 * 3, Y_POS, sec_rec, sec_rec, outui_color3);
 	DrawRectangle(WINDOW_WIDTH / 5 * 4, Y_POS, sec_rec, sec_rec, outui_color4);
 
-	DrawRectangle(WINDOW_WIDTH/5 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
+	DrawRectangle(WINDOW_WIDTH / 5 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
 	DrawRectangle(WINDOW_WIDTH / 5 *2 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
 	DrawRectangle(WINDOW_WIDTH / 5 *3 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
 	DrawRectangle(WINDOW_WIDTH / 5 *4 + UI_SIZE2, Y_POS + UI_SIZE2, fir_rec, fir_rec, { 50,50,50,200 });
@@ -75,7 +79,6 @@ void Attack_cooltime::Update(float dt) {
 		count += 1;
 	}
 }
-
 
 void Attack_cool(float dt) {
 	Base_Attack_cool.Update(dt);
@@ -123,6 +126,8 @@ void Player::Draw(float dt) {
 	Anmation_AD(dt);
 	Animation_Idle(dt);
 	Animation_Blink(dt);
+	Animation_Attack(dt);
+
 	//DrawTexturePro();
 
 	int direction = 1;
@@ -177,17 +182,17 @@ void Player::Input_Select_Weapon() {
 		Animation_Change_state(idle);
 	}
 	if (IsKeyPressed(KEY_TWO)) {
-		Texture_player = Texture_playerattack_motar;
+		Texture_player = Texture_playerattack_push1;
 		attack = bomb_attack;
 		Animation_Change_state(attack_bomb);
 	}
 	if (IsKeyPressed(KEY_THREE)) {
-		Texture_player = Texture_playerattack_motar;
+		Texture_player = Texture_playerattack_push1;
 		attack = push_attack;
 		Animation_Change_state(attack_push);
 	}
 	if (IsKeyPressed(KEY_FOUR)) {
-		Texture_player = Texture_playerattack_motar;
+		Texture_player = Texture_playerattack_push1;
 		attack = plate_attack;
 		Animation_Change_state(attack_plate);
 	}
@@ -202,24 +207,28 @@ void Player::Input_Attack() {
 		if (Base_Attack_cool.count <= 0) {
 			return;
 		}
+		is_attack = true;
 		Base_Attack_cool.count -= 1;
 	}
 	if (anme_state == attack_push) {
 		if (Push_Attack_cool.count <= 0) {
 			return;
 		}
+		is_attack = true;
 		Push_Attack_cool.count -= 1;
 	}
 	if (anme_state == attack_bomb) {
 		if (Bomb_Attack_cool.count <= 0) {
 			return;
 		}
+		is_attack = true;
 		Bomb_Attack_cool.count -= 1;
 	}
 	if (anme_state == attack_plate) {
 		if (Plate_Attack_cool.count <= 0) {
 			return;
 		}
+		is_attack = true;
 		Plate_Attack_cool.count -= 1;
 	}
 	//
@@ -344,6 +353,28 @@ void Player::Animation_Change_state(Player_Animation_State state) {
 	anime_time = 0;
 
 	anme_state = state;
+}
+
+void Player::Animation_Attack(float dt) {
+	if (anme_state == idle) {
+		return;
+	}
+	if (anme_state == blink) {
+		return;
+	}
+	if (anme_state == attack_mortar) {
+		return;
+	}
+	if (is_attack == false) {
+		return;
+	}
+	Texture_player = Texture_playerattack_push2;
+	anime_time += dt;
+	if (anime_time >= 0.1f) {
+		anime_time = 0;
+		is_attack = false;
+		Texture_player = Texture_playerattack_push1;
+	}
 }
 
 #pragma endregion

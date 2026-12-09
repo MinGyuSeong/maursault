@@ -10,6 +10,10 @@ void spawn_monster();
 void spawn_monster2();
 void LoadMonster_Image();
 
+
+
+
+
 enum Monster_State;
 
 class Monster
@@ -323,3 +327,4 @@ private:
 };
 
 std::vector<Monster*> return_monsters();
+
