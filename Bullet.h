@@ -9,7 +9,6 @@ void update_bullets(float dt);
 void collision_bullets(Monster& monster);
 
 void LoadBullet_Image();
-
 struct Vector2_double
 {
 	double x;

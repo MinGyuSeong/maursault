@@ -9,7 +9,7 @@ class Bomb_Attack;
 class Plate_Attack;
 
 void Attack_cool(float dt);
-
+void ResetAttack();
 enum Player_Animation_State
 {
 	idle,
@@ -36,6 +36,7 @@ class Player
 {
 public:
 	Player();
+	bool gameover = false;
 private:
 	int hp ;
 	int maxhp;
@@ -44,6 +45,8 @@ private:
 	int def ;
 	int exp ;
 	int level;
+
+
 
 	Vector2 pos;
 	Vector2 size;

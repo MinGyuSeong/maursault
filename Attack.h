@@ -8,6 +8,8 @@ class Player;
 
 
 
+void Reset_Bullets();
+
 class Attack
 {
 public:

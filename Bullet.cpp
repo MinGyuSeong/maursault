@@ -17,6 +17,8 @@ Bullet::Bullet(Vector2 pos, Vector2 direction)
 	};
 }
 
+
+
 Bullet::~Bullet() {}
 
 void Bullet::Move(float dt) {}
@@ -208,8 +210,8 @@ void Bullet_Push::collision(Monster& monster) {
 		dir = -1;
 	}
 
-	Rectangle bullet_rect = { pos.x + dir*size.x, pos.y+10,
-		(float)size.x, (float)size.y };
+	Rectangle bullet_rect = { pos.x + dir*size.x, pos.y-100,
+		(float)size.x, (float)size.y+300 };
 
 	 dir = 1;
 	if (direction.x < 0) {

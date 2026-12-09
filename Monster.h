@@ -10,6 +10,7 @@ void spawn_monster();
 void spawn_monster2();
 void LoadMonster_Image();
 
+void Reset_Monster();
 
 enum Monster_State;
 

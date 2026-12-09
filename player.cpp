@@ -20,6 +20,18 @@ Attack_cooltime Bomb_Attack_cool = { 50.0f, 4.0f, 5, 5 };
 Attack_cooltime Push_Attack_cool = { 50.0f, 5.0f, 2, 2 };
 Attack_cooltime Plate_Attack_cool = { 50.0f, 9.0f, 1, 1 };
 
+void ResetAttack() {
+	Base_Attack_cool = { 50.0f, 3.0f, 10, 10 };
+	Bomb_Attack_cool = { 50.0f, 4.0f, 5, 5 };
+	Push_Attack_cool = { 50.0f, 5.0f, 2, 2 };
+	Plate_Attack_cool = { 50.0f, 9.0f, 1, 1 };
+}
+
+	
+
+
+
+
 #define UI_SIZE1 100
 #define UI_SIZE2 6
 #define Y_POS  WINDOW_HEIGHT / 5 * 4
@@ -258,6 +270,7 @@ void Player::Get_Damage(int damage) {
 	hp -= damage;
 	if (hp < 0) {
 		hp = 0;
+		gameover = true;
 	}
 }
 /////////////////////////////////

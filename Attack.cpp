@@ -22,6 +22,18 @@ void update_bullets(float dt) {
 	}
 }
 
+void Reset_Bullets() {
+	for (auto mob = bullets.begin(); mob != bullets.end(); ) {
+		Bullet* bullet = *mob;
+		delete* mob;
+		mob = bullets.erase(mob);
+	}
+	for (auto bullet : bullets) {
+		delete bullet;
+	}
+	bullets.clear();
+}
+
 void collision_bullets(Monster& monster) {
 	for (auto bullet : bullets) {
 		bullet->collision(monster);

@@ -23,6 +23,8 @@ void LoadMonster_Image() {
 	Texture_monster_Fly_1 = LoadTexture("after_fly.png");
 }
 
+
+
 std::vector<Monster*> monsters;
 enum Monster_type
 {
@@ -61,6 +63,18 @@ void draw_monsters(float dt) {
 	}
 }
 
+void Reset_Monster() {
+	for (auto mob = monsters.begin(); mob != monsters.end(); ) {
+		Monster* monster = *mob;
+		delete* mob;
+		mob = monsters.erase(mob);
+	}
+
+	monsters.clear();
+	monster_spawn.clear();
+	monster_spawn_phase.clear();
+}
+
 void update_monsters(float dt, Player& player) {
 	for (auto mob = monsters.begin(); mob != monsters.end(); ) {
 		Monster* monster = *mob;
@@ -82,10 +96,8 @@ void update_monsters(float dt, Player& player) {
 }
 
 void spawn_monster() {
-
 	monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },
 		Direction::RIGHT));
-
 	monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 },
 		Direction::LEFT));
 
@@ -159,9 +171,9 @@ void Monster::Attack_Player(float dt, Player& player) {}
 void Monster::Draw_anime(float dt) {}
 void Monster::Draw_hpuI() {
 	float hp_width = (float)hp / (float)max_hp * 98.0f;
-	DrawRectangle(pos.x, pos.y - size.y - 50, 100, 10, BLACK);
-	DrawRectangle(pos.x + 1, pos.y - size.y - 50 + 1, 98, 8, WHITE);
-	DrawRectangle(pos.x + 1, pos.y - size.y - 50 + 1, hp_width, 8, RED);
+	DrawRectangle(pos.x -50, pos.y - size.y - 50, 100, 10, BLACK);
+	DrawRectangle(pos.x + 1 -49, pos.y - size.y - 50 + 1, 98, 8, WHITE);
+	DrawRectangle(pos.x + 1 -49, pos.y - size.y - 50 + 1, hp_width, 8, RED);
 }
 
 Rectangle Monster::Return_Rect() {
@@ -332,7 +344,7 @@ void Monster_Golam::Attack_State(float dt, Player& player) {
 	if (attack_timer >= attack_coolTime) {
 		//std::cout << "Getcool" << std::endl;
 		attack_timer = 0;
-		Attack_Player(dt, player);
+		//Attack_Player(dt, player);
 		return;
 	}
 	attack_timer += dt;
@@ -1406,7 +1418,6 @@ void Monster_Fly::Draw_anime(float dt) {
 
 
 #pragma endregion
-
 	Color ahit_color = WHITE;
 	if (ais_hit) {
 		ahit_color = RED;

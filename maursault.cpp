@@ -45,8 +45,22 @@ int main()
 
     while (!WindowShouldClose())
     {
-
-        float dt = GetFrameTime() *5;
+        float dt = GetFrameTime() ;
+        if (player.gameover) {
+            BeginDrawing();
+			DrawRectangle(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITE);
+			DrawText("Game Over",
+                WINDOW_WIDTH / 2 -100, WINDOW_HEIGHT / 2-100, 100, BLACK);
+            EndDrawing();
+            if (IsKeyPressed(KEY_R)) {
+                Reset_Bullets();
+                Reset_Monster();
+                ResetAttack();
+				Player player2;
+                player = player2;
+            }
+            continue;
+        }
 
         if (showCredit)
         {
