@@ -19,7 +19,7 @@ int main()
     //윈도우 사이즈
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "My Game");
     //Load_image();
-    ToggleFullscreen();
+    //ToggleFullscreen();
 	
     Texture2D titleTexture = LoadTexture("./maursault.png");
     Texture2D buttonTexture = LoadTexture("./button.png");
@@ -46,7 +46,7 @@ int main()
     while (!WindowShouldClose())
     {
 
-        float dt = GetFrameTime();
+        float dt = GetFrameTime() *5;
 
         if (showCredit)
         {

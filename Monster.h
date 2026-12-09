@@ -11,9 +11,6 @@ void spawn_monster2();
 void LoadMonster_Image();
 
 
-
-
-
 enum Monster_State;
 
 class Monster
@@ -29,9 +26,12 @@ protected:
 
 	float speed;
 
+	float is_hit;
 	bool ais_hit = false;
 	float ahit_timer = 0;
 	float ahit_during = 0.3;
+
+	Color hitcolor;
 
 	float attack_range;
 	double attack_coolTime;//공격 쿨타임
@@ -53,6 +53,7 @@ public:
 	virtual Rectangle Return_Rect();
 	Vector2 Return_Pos();
 	void Get_Force(Vector2 add_foce);
+	Direction Return_Direc();
 
 	void Get_Damage(int damage);
 	void Base_KnockBack();

@@ -30,7 +30,6 @@ enum Monster_type
 	FLY,
 	BAE,
 	Dog,
-	FISH,
 	Wizard,
 	Golam,
 	Gundam
@@ -54,7 +53,7 @@ struct Monster_spawn
 static std::vector<Monster_spawn> monster_spawn;
 
 
-static std::vector<Monster_spawn> monster_spawn;
+//static std::vector<Monster_spawn> monster_spawn;
 static std::vector<Monster_spawn> monster_spawn_phase;
 void draw_monsters(float dt) {
 	for (auto monster : monsters) {
@@ -175,6 +174,7 @@ Direction Monster::Return_Direc() {
 	return m_direc;
 }
 
+
 void Monster::Update(float dt, Player& player) {
 	if (m_state == DIE) {
 		return;
@@ -231,7 +231,6 @@ void Monster::Update_Ahit(float dt) {
 }
 
 void Monster::Get_Damage(int damage) {
-
 	if (m_state == STOP) {
 		return;
 	}
@@ -1175,7 +1174,10 @@ void Monster_Gundam::Attack_Player(float dt, Player& player) {
 }
 
 Rectangle Monster_Gundam::Return_Rect() {
-	return { pos.x - size.x / 2 / 9 * 7, pos.y - size.y, size.x / 7 * 6, size.y };
+	if (m_state == ATTACK) {
+		return { pos.x - (size.x / 2) + 10 + 20, pos.y - size.y + 40, size.x - 30 - 100, size.y - 40 };
+	}
+	return { pos.x - (size.x / 2) +10 , pos.y - size.y +40, size.x-30-30, size.y-40 };
 }
 
 void Monster_Gundam::Draw_anime(float dt) {
