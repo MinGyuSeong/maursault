@@ -8,6 +8,9 @@ class Push_Attack;
 class Bomb_Attack;	
 class Plate_Attack;
 
+void Attack_cool(float dt);
+
+
 enum Player_Animation_State
 {
 	idle,
@@ -16,8 +19,17 @@ enum Player_Animation_State
 	attack_push,
 	attack_bomb,
 	attack_plate,
-
 };
+
+struct Attack_cooltime {
+	float cooltime;
+	float maxcooltime;
+	int count;
+	int maxcount;
+
+	void Update(float dt);
+};
+
 
 void LoadPlayer_Image();
 
@@ -72,6 +84,7 @@ public:
 	Vector2 Return_Pos();
 	Rectangle Return_Rect();
 	Direction Return_Direc();
+	Player_Animation_State Return_Animation_State();
 
 	///
 
@@ -79,6 +92,7 @@ public:
 	void Draw(float dt);
 	void Get_Damage(int damage);
 };
+void AttackUI(Player& player);
 
 
 //class Attak

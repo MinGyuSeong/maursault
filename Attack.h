@@ -5,21 +5,8 @@
 //class Player;
 
 class Player;
-void Attack_cool(float dt);
 
-struct Attack_cooltime {
-	float cooltime;
-	float maxcooltime;
-	int count;
-	int maxcount;
 
-	void Update(float dt);
-};
-
-//Attack_cooltime Base_Attack_cool = { 0, 1.0f, 0, 1 };
-//Attack_cooltime Push_Attack_cool = { 0, 1.0f, 0, 1 };
-//Attack_cooltime Bomb_Attack_cool = { 0, 1.0f, 0, 1 };
-//Attack_cooltime Plate_Attack_cool = { 0, 1.0f, 0, 1 };
 
 class Attack
 {

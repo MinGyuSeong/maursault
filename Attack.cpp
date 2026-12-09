@@ -29,42 +29,11 @@ void collision_bullets(Monster& monster) {
 }
 
 
-//struct Attack_cooltime {
-//	float cooltime;
-//	float maxcooltime;
-//	int count;
-//	int maxcount;
-//
-//	void Update(float dt);
-//};
-
-void Attack_cooltime::Update(float dt) {
-	if (count >= maxcount) {
-		count = maxcount;
-		cooltime = maxcooltime;
-		return;
-	}
-	cooltime -= dt;
-	if (cooltime < 0) {
-		cooltime = maxcooltime;
-		count += 1;
-	}
-}
-
-Attack_cooltime Base_Attack_cool = { 0, 1.0f, 0, 1 };
-Attack_cooltime Push_Attack_cool = { 0, 1.0f, 0, 1 };
-Attack_cooltime Bomb_Attack_cool = { 0, 1.0f, 0, 1 };
-Attack_cooltime Plate_Attack_cool = { 0, 1.0f, 0, 1 };
-
-void Attack_cool(float dt) {
 
 
 
-	Base_Attack_cool.Update(dt);
-	Push_Attack_cool.Update(dt);
-	Bomb_Attack_cool.Update(dt);
-	Plate_Attack_cool.Update(dt);
-}
+
+
 
 
 ///main에서 실행됨  

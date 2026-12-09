@@ -135,6 +135,8 @@ int main()
         draw_bullets(dt);
         update_bullets(dt);//총알
         
+        AttackUI(player);
+
         EndDrawing();
 
         if (IsKeyPressed(KEY_F1)) {
