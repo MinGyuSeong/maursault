@@ -2,8 +2,11 @@
 #include "Monster.h"
 
 Texture2D Texture_boom;
+Texture2D Texture_push;
+
 void LoadBullet_Image() {
 	Texture_boom = LoadTexture("boooom.png");
+	Texture_push = LoadTexture("effect.png");
 }
 
 Bullet::Bullet(Vector2 pos, Vector2 direction)
@@ -248,13 +251,21 @@ void Bullet_Push::draw_bullet(float dt) {
 	if (!isactive) {
 		return;
 	}
-	int dir = 0;
+	int dir = 1;
 	if (direction.x < 0) {
 		dir = -1;
 	}
 	//std::cout << "aa" << std::endl;
-	DrawRectangle(pos.x + dir * size.x, pos.y+10,
-		(float)size.x , (float)size.y,RED);
+	//DrawRectangle(pos.x + dir * size.x, pos.y+10,
+	//	(float)size.x , (float)size.y,RED);
+	DrawTexturePro(
+		Texture_push,
+		{ 336,30,(float)221 * dir,279 },
+		{ pos.x + 200*dir , pos.y+150, (float)size.x, (float)size.y },
+		{ size.x / 2   ,(float)size.y / 2 }, 0.0f, WHITE
+	);
+
+	
 }
 
 #pragma endregion              
@@ -387,7 +398,7 @@ void Bullet_Bomb::draw_bullet(float dt) {
 Bullet_Plate::Bullet_Plate(Vector2 pos, Vector2 direction) :
 	Bullet(pos, direction) {
 	this->pos = pos;
-	this->atk = 1;
+	this->atk = 1000;
 
 	this->speed = 500;
 
@@ -440,7 +451,9 @@ void Bullet_Plate::collision(Monster& monster) {
 
 void Bullet_Plate::draw_bullet(float dt) {
 	DrawRectangle(pos.x - 200, pos.y,(float)400, (float)20 
-		, RED);
+		, {0,121,241,255});
+	DrawRectangle(pos.x -200 , pos.y , (float)400, (float)10
+		, {80,201,255,255});
 }
 
 

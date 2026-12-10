@@ -12,7 +12,7 @@ Texture2D Texture_monster_Golam;
 Texture2D Texture_monster_Gundam;
 Texture2D Texture_monster_Fly;
 Texture2D Texture_monster_Fly_1;
-
+Texture2D TextureFall;
 void LoadMonster_Image() {
 	Texture_monsters = LoadTexture("monster.png");
 	Texture_monster_Dog = LoadTexture("dog.png");
@@ -21,6 +21,7 @@ void LoadMonster_Image() {
 	Texture_monster_Gundam = LoadTexture("Gundam.png");
 	Texture_monster_Fly = LoadTexture("Fly.png");
 	Texture_monster_Fly_1 = LoadTexture("after_fly.png");
+	TextureFall = LoadTexture("effect.png");
 }
 
 
@@ -60,6 +61,11 @@ static std::vector<Monster_spawn> monster_spawn_phase;
 void draw_monsters(float dt) {
 	for (auto monster : monsters) {
 		monster->Draw(dt);
+	}
+}
+void draw_monsters2(float dt) {
+	for (auto monster : monsters) {
+		monster->Draw2(dt);
 	}
 }
 
@@ -121,14 +127,14 @@ void spawn_monster() {
 	monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 },
 		Direction::LEFT));
 
-	if (!monster_spawn.empty()) {
-		Monster_spawn monster = monster_spawn.back();
-		monster_spawn.pop_back();
-		monsters.push_back(new Monster_Fish(monster.pos, monster.dir));
+	//if (!monster_spawn.empty()) {
+	//	Monster_spawn monster = monster_spawn.back();
+	//	monster_spawn.pop_back();
+	//	monsters.push_back(new Monster_Fish(monster.pos, monster.dir));
 
-		monsters.push_back(new Monster_Fly_1(monster.pos, monster.dir));
-		monsters.push_back(new Monster_Bae(monster.pos, monster.dir));
-	}
+	//	monsters.push_back(new Monster_Fly_1(monster.pos, monster.dir));
+	//	monsters.push_back(new Monster_Bae(monster.pos, monster.dir));
+	//}
 }
 void spawn_monster2() {
 	if (!monster_spawn.empty()) {
@@ -150,7 +156,7 @@ std::vector<Monster*> return_monsters() {
 }
 
 Monster::Monster(Vector2 position, Direction direction) :
-	max_hp(100), hp(100), atk(10),
+	isfall(false), fall_pos({0,0}), max_hp(100), hp(100), atk(10),
 	speed(5.0f), attack_range(5.0f), get_force(0),
 	is_hit(0), hitcolor({ 255,0,0 }),
 	pos(position), m_direc(direction),
@@ -191,6 +197,10 @@ void Monster::Update(float dt, Player& player) {
 	if (m_state == DIE) {
 		return;
 	}
+	if(isfall)
+	{
+		return;
+	}
 	MoveState(dt, player);
 	Attack_State(dt, player);
 	Die_State(dt, player);
@@ -223,11 +233,32 @@ void Monster::Draw(float dt) {
 		is_dead();
 		return;
 	}
+	if (isfall)
+	{
+		DrawTexturePro(TextureFall,
+			{ 26,106,224, 106 },
+			{ fall_pos.x, fall_pos.y , (float)200, (float)200 },
+			{ 100 ,0 }, 0.0f, WHITE);
+		pos.y += 500 * dt;
+		if (pos.y > 1000) {
+			m_state = DIE;
+		}
+		return;
+	}
 	Draw_anime(dt);
 	Draw_hpuI();
 	//DrawRectangle(pos.x, pos.y, size_x, size_y, RED);
 }
+void Monster::Draw2(float dt) {
+	if (isfall)
+	{
+		Draw_anime(dt);
+		Draw_hpuI();
+	}
 
+
+	//DrawRectangle(pos.x, pos.y, size_x, size_y, RED);
+}
 void Monster::Update_Ahit(float dt) {
 	if (!ais_hit) {
 		return;
@@ -352,8 +383,12 @@ void Monster_Golam::Attack_State(float dt, Player& player) {
 //주금
 
 void Monster_Golam::Die_State(float dt, Player& player) {
+	if (isfall) {
+		return;
+	}
 	if (hp <= 0) {
-		m_state = DIE;
+		isfall = true;
+		fall_pos = pos;
 	}
 }
 
@@ -545,8 +580,12 @@ void Monster_Wizard::Attack_State(float dt, Player& player) {
 }
 //주금
 void Monster_Wizard::Die_State(float dt, Player& player) {
+	if (isfall) {
+		return;
+	}
 	if (hp <= 0) {
-		m_state = DIE;
+		isfall = true;
+		fall_pos = pos;
 	}
 }
 
@@ -915,8 +954,12 @@ void Monster_Dog::Hit_State(float dt, Player& player) {
 	}
 }
 void Monster_Dog::Die_State(float dt, Player& player) {
+	if (isfall) {
+		return;
+	}
 	if (hp <= 0) {
-		m_state = DIE;
+		isfall = true;
+		fall_pos = pos;
 	}
 }
 
@@ -1172,8 +1215,12 @@ void Monster_Gundam::Hit_State(float dt, Player& player) {
 }
 
 void Monster_Gundam::Die_State(float dt, Player& player) {
+	if (isfall) {
+		return;
+	}
 	if (hp <= 0) {
-		m_state = DIE;
+		isfall = true;
+		fall_pos = pos;
 	}
 }
 
@@ -1356,8 +1403,8 @@ void Monster_Fly::MoveState(float dt, Player& player) {
 
 	if (player.Return_Pos().x < pos.x + attack_range &&
 		player.Return_Pos().x > pos.x - attack_range) {
-		monster_spawn.push_back(Monster_spawn(FLY, pos, m_direc));  //플라이 위치맞춰서 생성
-		monster_spawn.push_back(Monster_spawn(BAE, pos, m_direc));  // 가나디 위치맞춰서 생성
+		monster_spawn.push_back(Monster_spawn(FLY, pos, m_direc,0));  //플라이 위치맞춰서 생성
+		monster_spawn.push_back(Monster_spawn(BAE, pos, m_direc,0));  // 가나디 위치맞춰서 생성
 		m_state = DIE;
 	}
 }
@@ -1378,6 +1425,7 @@ void Monster_Fly::Hit_State(float dt, Player& player) {
 
 void Monster_Fly::Die_State(float dt, Player& player) {
 	if (hp <= 0) {
+		std::cout << "Monster_Fly Die" << std::endl;
 		m_state = DIE;
 	}
 }
@@ -1529,9 +1577,10 @@ void Monster_Fly_1::Hit_State(float dt, Player& player) {
 	}
 }
 
-
-
 void Monster_Fly_1::Die_State(float dt, Player& player) {
+	//if (isfall) {
+	//	return;
+	//}
 	if (hp <= 0) {
 		m_state = DIE;
 	}
@@ -1650,6 +1699,8 @@ void Monster_Fly_1::Draw_anime(float dt) {
 /// 
 Monster_Bae::Monster_Bae(Vector2 position, Direction direction)
 	:Monster(position, direction) {
+	//std::cout << "Draw Bae" << std::endl;
+
 	this->max_hp = 70;
 	this->atk = 5;
 	this->speed = 500;
@@ -1712,8 +1763,6 @@ void Monster_Bae::MoveState(float dt, Player& player) {
 		size = { anime_cut.width / zoom, anime_cut.height / zoom };
 		anime_size = size;
 	}
-
-
 }
 
 void Monster_Bae::Stop_State(float dt, Player& player) {
@@ -1765,12 +1814,14 @@ void Monster_Bae::Hit_State(float dt, Player& player) {
 		return;
 	}
 }
-
-
-
 void Monster_Bae::Die_State(float dt, Player& player) {
+	if (isfall) {
+		return;
+	}
 	if (hp <= 0) {
-		m_state = DIE;
+		isfall = true;
+		fall_pos.x = pos.x;
+		fall_pos.y = pos.y-500;
 	}
 }
 
@@ -1791,7 +1842,6 @@ Rectangle Monster_Bae::Return_Rect() {
 }
 
 void Monster_Bae::Draw_anime(float dt) {
-
 	int direction = 1;
 #pragma region anime
 	if (m_direc == RIGHT) {

@@ -131,13 +131,17 @@ int main()
             timer = 0;
 		}//생성
         spawn_monster2();
-
         BeginDrawing();
         ClearBackground(RAYWHITE);
+
+        
+
         DrawTexturePro(BackTexture,
             { 0, 0, (float)BackTexture.width, (float)BackTexture.height },
             { -20, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT },
             { 0, 0 }, 0.0f, WHITE);
+
+        draw_monsters2(dt);
         DrawRectangle(0, WINDOW_HEIGHT / 3 * 2+10, WINDOW_WIDTH, WINDOW_HEIGHT / 5 * 4, BLACK);
 
         player.Draw(dt);

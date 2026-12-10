@@ -162,14 +162,14 @@ void Base_Attack::Attack_(Player& player) {
 #pragma region PUSH
 void Push_Attack::Attack_Before(Player& player) {
 	//std::cout << "sss  "<< player.Return_Pos().x<<"::" << player.Return_Pos().y << std::endl;
-	int dir = 0;
+	int dir = -50;
 	if (player.Return_Direc()==RIGHT) {
-		dir = 300;
+		dir = 350;
 	}
 	
 	DrawRectangleLinesEx(
 		{player.Return_Pos().x-dir, player.Return_Pos().y - 200,
-		(float)300, (float)100}
+		(float)200, (float)100}
 		,5, RED
 	);
 }

@@ -16,15 +16,15 @@ void LoadPlayer_Image() {
 }
 
 Attack_cooltime Base_Attack_cool = { 50.0f, 3.0f, 10, 10 };
-Attack_cooltime Bomb_Attack_cool = { 50.0f, 4.0f, 5, 5 };
+Attack_cooltime Bomb_Attack_cool = { 50.0f, 4.0f, 100, 100 };
 Attack_cooltime Push_Attack_cool = { 50.0f, 5.0f, 2, 2 };
-Attack_cooltime Plate_Attack_cool = { 50.0f, 9.0f, 1, 1 };
+Attack_cooltime Plate_Attack_cool = { 50.0f, 9.0f, 100, 100 };
 
 void ResetAttack() {
 	Base_Attack_cool = { 50.0f, 3.0f, 10, 10 };
-	Bomb_Attack_cool = { 50.0f, 4.0f, 5, 5 };
+	Bomb_Attack_cool = { 50.0f, 4.0f, 100, 100 };
 	Push_Attack_cool = { 50.0f, 5.0f, 2, 2 };
-	Plate_Attack_cool = { 50.0f, 9.0f, 1, 1 };
+	Plate_Attack_cool = { 50.0f, 9.0f, 100, 100 };
 }
 
 	
@@ -101,7 +101,7 @@ void Attack_cool(float dt) {
 
 
 Player::Player()
-	:hp(10), maxhp(100), mp(100), atk(10), def(0), exp(0), level(0), p_direc(Direction::RIGHT)
+	:hp(100000), maxhp(100000), mp(100), atk(10), def(0), exp(0), level(0), p_direc(Direction::RIGHT)
 	, pos({ WINDOW_WIDTH / 2,WINDOW_HEIGHT / 2 +200}),
 	size{ 300,300 },
 	Texture_player(Texture_playerattack_blink){

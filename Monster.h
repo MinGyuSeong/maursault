@@ -5,6 +5,7 @@
 class Player;
 
 void draw_monsters(float dt);
+void draw_monsters2(float dt);
 void update_monsters(float dt, Player& player);
 void spawn_monster();
 void spawn_monster2();
@@ -21,6 +22,9 @@ public:
 	virtual ~Monster();
 
 protected:
+	bool isfall;
+	Vector2 fall_pos;
+
 	int max_hp;
 	int hp;
 	int atk;
@@ -66,7 +70,7 @@ public:
 	void Update_Ahit(float dt);
 
 	void Draw(float dt);
-
+	void Draw2(float dt);
 	virtual void MoveState(float dt, Player& player);//움직임 플레이어에게 다가감
 	virtual void Attack_State(float dt, Player& player);//사정거리에 들어오면 공격함 
 	virtual void Die_State(float dt, Player& player);//hp<0 아무 행동도 하지 않음
