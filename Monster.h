@@ -7,10 +7,12 @@ class Player;
 void draw_monsters(float dt);
 void draw_monsters2(float dt);
 void update_monsters(float dt, Player& player);
-void spawn_monster();
+float spawn_monster();
 void spawn_monster2();
-void LoadMonster_Image();
+void spawn_wantMonster();
+bool is_alldie();
 
+void LoadMonster_Image();
 void Reset_Monster();
 
 enum Monster_State;

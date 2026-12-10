@@ -41,7 +41,10 @@ int main()
 
     SetTargetFPS(SET_FrameRate);    
 
-    double timer = 30;
+    double timer = 0;
+    float nextTime =8;
+    ////
+	bool is_stop = false;
 
     while (!WindowShouldClose())
     {
@@ -58,6 +61,8 @@ int main()
                 ResetAttack();
 				Player player2;
                 player = player2;
+                nextTime = 8;
+                timer = 0;
             }
             continue;
         }
@@ -113,24 +118,34 @@ int main()
                 DrawTexture(buttonTexture, keyX, keyY, WHITE);
             }*/
 
-     
-
-            
-
             EndDrawing();
             continue;
         }
 
         timer += GetFrameTime();
-		if (timer >=10) {
+		if (timer >= nextTime) {
             //monsters.push_back(new Monster_Robot({ 0, WINDOW_HEIGHT / 2 + 200 },
             //    Direction::RIGHT));
             //monsters.push_back(new Monster_Robot({ 1980, WINDOW_HEIGHT / 2 + 200 },
             //    Direction::LEFT));
-            spawn_monster();
+            nextTime = spawn_monster();
             timer = 0;
 		}//생성
+        if (is_alldie() && nextTime>3.0f) {
+			nextTime = 3.0f;
+        }
         spawn_monster2();
+        if (IsKeyPressed(KEY_F3)) {
+			is_stop = !is_stop;
+            std::cout << "is_stop" << is_stop << std::endl;
+        }
+        if (is_stop) {
+            timer = 0;
+        }
+        spawn_wantMonster();
+        
+        
+        
         BeginDrawing();
         ClearBackground(RAYWHITE);
 

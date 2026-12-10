@@ -35,7 +35,8 @@ enum Monster_type
 	Dog,
 	Wizard,
 	Golam,
-	Gundam
+	Gundam,
+	FLYT
 };
 enum Monster_State
 {
@@ -97,35 +98,49 @@ void update_monsters(float dt, Player& player) {
 		}
 	}
 	if (monsters.empty()==true) {
-		std::cout << "All monsters are dead!" << std::endl;
+		//std::cout << "All monsters are dead!" << std::endl;
 	}
 }
 
-void spawn_monster() {
-	monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },
-		Direction::RIGHT));
-	monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 },
-		Direction::LEFT));
+bool is_alldie() {
+	if (monsters.empty() == true)
+		return true;
+	else
+		return false;
+}
 
-	monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 },
-		Direction::LEFT));
-	monsters.push_back(new Monster_Wizard({ 0, WINDOW_HEIGHT / 2 + 200 },
-		Direction::RIGHT));
+float spawn_monster() {
+	int random = GetRandomValue(0, 100);
 
-	monsters.push_back(new Monster_Dog({ 0, WINDOW_HEIGHT / 2 + 200 },
-		Direction::RIGHT));
-	monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 },
-		Direction::LEFT));
 
-	monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 },
-		Direction::RIGHT));
-	monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 },
-		Direction::LEFT));
+	if (random <10) {
+		monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },
+			Direction::RIGHT));
+		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 },
+			Direction::LEFT));
 
-	monsters.push_back(new Monster_Fly({ 0, WINDOW_HEIGHT / 2 },
-		Direction::RIGHT));
-	monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 },
-		Direction::LEFT));
+		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 },
+			Direction::LEFT));
+		monsters.push_back(new Monster_Wizard({ 0, WINDOW_HEIGHT / 2 + 200 },
+			Direction::RIGHT));
+
+		monsters.push_back(new Monster_Dog({ 0, WINDOW_HEIGHT / 2 + 200 },
+			Direction::RIGHT));
+		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 },
+			Direction::LEFT));
+
+		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 },
+			Direction::RIGHT));
+		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 },
+			Direction::LEFT));
+
+		monsters.push_back(new Monster_Fly({ 0, WINDOW_HEIGHT / 2 },
+			Direction::RIGHT));
+		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 },
+			Direction::LEFT));
+		return 30.0f;
+	}
+
 
 	//if (!monster_spawn.empty()) {
 	//	Monster_spawn monster = monster_spawn.back();
@@ -135,6 +150,7 @@ void spawn_monster() {
 	//	monsters.push_back(new Monster_Fly_1(monster.pos, monster.dir));
 	//	monsters.push_back(new Monster_Bae(monster.pos, monster.dir));
 	//}
+	return 0;
 }
 void spawn_monster2() {
 	if (!monster_spawn.empty()) {
@@ -149,8 +165,57 @@ void spawn_monster2() {
 		else if (monster.type == Monster_type::BAE) {
 			monsters.push_back(new Monster_Bae(monster.pos, monster.dir));
 		}
+		else if (monster.type == Monster_type::Golam)
+		{
+			monsters.push_back(new Monster_Golam(monster.pos, monster.dir));
+		}
+		else if (monster.type == Monster_type::Dog)
+		{
+			monsters.push_back(new Monster_Dog(monster.pos, monster.dir));
+		}
+		else if (monster.type == Monster_type::Wizard)
+		{
+			monsters.push_back(new Monster_Wizard(monster.pos, monster.dir));
+		}
+		else if (monster.type == Monster_type::Gundam)
+		{
+			monsters.push_back(new Monster_Gundam(monster.pos, monster.dir));
+		}
+		else if (monster.type == Monster_type::FLYT)
+		{
+			monsters.push_back(new Monster_Fly(monster.pos, monster.dir));
+
+		}
 	}
 }
+
+void spawn_wantMonster() {
+	if (IsKeyPressed(KEY_F5)){
+		monster_spawn.push_back(Monster_spawn(Golam, { 1980,WINDOW_HEIGHT / 2 + 200 }, LEFT));
+	}
+	if (IsKeyPressed(KEY_F6)) {
+		monster_spawn.push_back(Monster_spawn(Dog, { 1980,WINDOW_HEIGHT / 2 + 200 }, LEFT));
+	}
+	if (IsKeyPressed(KEY_F7)) {
+		monster_spawn.push_back(Monster_spawn(Wizard, { 1980,WINDOW_HEIGHT / 2 + 200 }, LEFT));
+	}
+	if (IsKeyPressed(KEY_F8)) {
+		monster_spawn.push_back(Monster_spawn(Gundam, { 1980,WINDOW_HEIGHT / 2 + 200 }, LEFT));
+	}
+	if (IsKeyPressed(KEY_F9)) {
+		monster_spawn.push_back(Monster_spawn(FLYT, { 1980,WINDOW_HEIGHT / 2}, LEFT));
+	}
+}
+
+
+
+
+
+
+
+
+
+
 std::vector<Monster*> return_monsters() {
 	return monsters;
 }
