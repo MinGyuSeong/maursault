@@ -26,12 +26,12 @@ int main()
     Texture2D creditTexture = LoadTexture("./cred.png");
     Texture2D BackTexture = LoadTexture("back.png");
 
-    bool showCredit = false;
+    bool showCredit = true;
     float creditTimer = 0.0f;
 
-    bool isTitle = false;
+    bool isTitle = true;
     float titleTimer = 0.0f;
-    bool showText = false;
+    bool showText = true;
 
     LoadPlayer_Image();
 	LoadMonster_Image();
@@ -45,15 +45,25 @@ int main()
     float nextTime =8;
     ////
 	bool is_stop = false;
+	int score = 0;
+	int max_score = 0;
 
     while (!WindowShouldClose())
     {
+		score = Get_Score();
+		max_score = Get_Max_Score();
+
         float dt = GetFrameTime() ;
         if (player.gameover) {
             BeginDrawing();
 			DrawRectangle(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITE);
 			DrawText("Game Over",
                 WINDOW_WIDTH / 2 -100, WINDOW_HEIGHT / 2-100, 100, BLACK);
+            DrawText(TextFormat("Score: %d", score),
+                WINDOW_WIDTH / 2 - 100, WINDOW_HEIGHT / 2 + 200, 100, BLACK);
+            DrawText(TextFormat("Max Score: %d", max_score),
+                WINDOW_WIDTH / 2 - 100, WINDOW_HEIGHT / 2 + 300, 100, BLACK);
+
             EndDrawing();
             if (IsKeyPressed(KEY_R)) {
                 Reset_Bullets();
@@ -63,10 +73,10 @@ int main()
                 player = player2;
                 nextTime = 8;
                 timer = 0;
+				
             }
             continue;
         }
-
         if (showCredit)
         {
             creditTimer += dt;
@@ -89,7 +99,7 @@ int main()
         if (isTitle)
         {
             titleTimer += dt;
-         
+
             int posX = (WINDOW_WIDTH - titleTexture.width) / 2;
             int posY = (WINDOW_HEIGHT - titleTexture.height) / 2 - 100;
 
@@ -134,6 +144,9 @@ int main()
         if (is_alldie() && nextTime>3.0f) {
 			nextTime = 3.0f;
         }
+        if (IsKeyPressed(KEY_F2)) {
+            ResetAttack();
+        }
         spawn_monster2();
         if (IsKeyPressed(KEY_F3)) {
 			is_stop = !is_stop;
@@ -143,17 +156,22 @@ int main()
             timer = 0;
         }
         spawn_wantMonster();
+        if (IsKeyPressed(KEY_F4)) {
+            Reset_Monster();
+        }
+        if (IsKeyPressed(KEY_F1)) {
+            std::cout << "Draw_Collider" << Get_Draw_Collider() << std::endl;
+            change_collider();
+        }
         
         
         
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
-        
-
         DrawTexturePro(BackTexture,
             { 0, 0, (float)BackTexture.width, (float)BackTexture.height },
-            { -20, 0, (float)WINDOW_WIDTH, (float)WINDOW_HEIGHT },
+            { 0, 0, (float)WINDOW_WIDTH , (float)WINDOW_HEIGHT },
             { 0, 0 }, 0.0f, WHITE);
 
         draw_monsters2(dt);
@@ -181,10 +199,7 @@ int main()
 
         EndDrawing();
 
-        if (IsKeyPressed(KEY_F1)) {
-            std::cout << "Draw_Collider" << Get_Draw_Collider() << std::endl;
-            change_collider();
-        }
+
     }
     CloseWindow();
     return 0;

@@ -20,8 +20,6 @@ Bullet::Bullet(Vector2 pos, Vector2 direction)
 	};
 }
 
-
-
 Bullet::~Bullet() {}
 
 void Bullet::Move(float dt) {}
@@ -398,7 +396,7 @@ void Bullet_Bomb::draw_bullet(float dt) {
 Bullet_Plate::Bullet_Plate(Vector2 pos, Vector2 direction) :
 	Bullet(pos, direction) {
 	this->pos = pos;
-	this->atk = 1000;
+	this->atk = 2;
 
 	this->speed = 500;
 

@@ -1,8 +1,11 @@
 #pragma once
 #include "Base_information.h"
+#include "raylib.h"
 #include "Player.h"
 
 class Player;
+int Get_Score();
+int Get_Max_Score();
 
 void draw_monsters(float dt);
 void draw_monsters2(float dt);
@@ -57,6 +60,7 @@ protected:
 
 	Vector2 get_force;
 public:
+
 	virtual Rectangle Return_Rect();
 	Vector2 Return_Pos();
 	void Get_Force(Vector2 add_foce);
