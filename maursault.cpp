@@ -57,6 +57,10 @@ int main()
 		max_score = Get_Max_Score();
 
         float dt = GetFrameTime() ;
+        if (IsKeyPressed(KEY_F)) {
+            ToggleFullscreen();
+        }
+
         if (player.gameover) {
             BeginDrawing();
 			DrawRectangle(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, WHITE);
