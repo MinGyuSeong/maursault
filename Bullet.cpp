@@ -339,6 +339,7 @@ void Bullet_Bomb::bombwait(float dt) {
 		isboom = true;
 	}
 }
+
 void Bullet_Bomb::boom(float dt) {
 	boom_effect.size += 100 * dt;
 	DrawEllipseLines(pos.x, pos.y, boom_effect.size, boom_effect.size , BLUE);
