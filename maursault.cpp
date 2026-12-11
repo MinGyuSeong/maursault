@@ -167,7 +167,7 @@ int main()
         
         
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(RED);
 
         DrawTexturePro(BackTexture,
             { 0, 0, (float)BackTexture.width, (float)BackTexture.height },

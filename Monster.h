@@ -30,6 +30,8 @@ protected:
 	bool isfall;
 	Vector2 fall_pos;
 
+	bool isfish;
+
 	int max_hp;
 	int hp;
 	int atk;
@@ -254,12 +256,10 @@ private:
 	int anime_rotate;
 
 	Rectangle anime_cut;
-
 	Rectangle idle_img;//합체
 	//Rectangle bae_img;//가나디
 	//Rectangle attack_img;//가나디 공격
 	//Rectangle fly_img;//플라이몹
-
 
 	float zoom;
 	//

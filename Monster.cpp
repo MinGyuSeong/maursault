@@ -144,7 +144,7 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 },Direction::LEFT));
 		monsters.push_back(new Monster_Fly({ 0, WINDOW_HEIGHT / 2 }, Direction::RIGHT));
-		return 6.0f;
+		return 5.0f;
 	}
 	if (random <= 20) {
 		monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },Direction::RIGHT));
@@ -156,21 +156,21 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 },Direction::LEFT));
 		//Sleep(100); // Pause for 1 second
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
-		return 7.0f;
+		return 5.0f;
 	}
 	if (random <= 30) {
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Dog({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
-		return 10.0f;
+		return 5.0f;
 	}
 	if (random <= 40) {
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Wizard({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
-		return 7.0f;
+		return 5.0f;
 	}
 	if (random <= 50) {
 		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
@@ -180,14 +180,14 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
-		return 9.0f;
+		return 5.0f;
 	}
 	if (random <= 60) {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
-		return 9.0f;
+		return 5.0f;
 	}
 	if (random <= 70) {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
@@ -195,7 +195,7 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
-		return 7.0f;
+		return 5.0f;
 	}
 	if (random <= 70) {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
@@ -203,7 +203,7 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
-		return 9.0f;
+		return 5.0f;
 	}
 
 	//if (!monster_spawn.empty()) {
@@ -262,6 +262,7 @@ void spawn_wantMonster() {
 	}
 	if (IsKeyPressed(KEY_F7)) {
 		monster_spawn.push_back(Monster_spawn(Wizard, { 1980,WINDOW_HEIGHT / 2 + 200 }, LEFT));
+		monster_spawn.push_back(Monster_spawn(Wizard, { 0, WINDOW_HEIGHT / 2 + 200 }, RIGHT));
 	}
 	if (IsKeyPressed(KEY_F8)) {
 		monster_spawn.push_back(Monster_spawn(Gundam, { 1980,WINDOW_HEIGHT / 2 + 200 }, LEFT));
@@ -274,18 +275,12 @@ void spawn_wantMonster() {
 
 
 
-
-
-
-
-
-
 std::vector<Monster*> return_monsters() {
 	return monsters;
 }
 
 Monster::Monster(Vector2 position, Direction direction) :
-	isfall(false), fall_pos({0,0}), max_hp(100), hp(100), atk(10),
+	isfall(false), fall_pos({0,0}),isfish(false), max_hp(100), hp(100), atk(10),
 	speed(5.0f), attack_range(5.0f), get_force(0),
 	is_hit(0), hitcolor({ 255,0,0 }),
 	pos(position), m_direc(direction),
@@ -305,6 +300,11 @@ void Monster::Attack_Player(float dt, Player& player) {}
 
 void Monster::Draw_anime(float dt) {}
 void Monster::Draw_hpuI() {
+	if (isfish) {
+		return;
+	}
+
+
 	float hp_width = (float)hp / (float)max_hp * 98.0f;
 	DrawRectangle(pos.x -50, pos.y - size.y - 50, 100, 10, BLACK);
 	DrawRectangle(pos.x + 1 -49, pos.y - size.y - 50 + 1, 98, 8, WHITE);
@@ -861,6 +861,7 @@ void Monster_Wizard::Draw_anime(float dt) {
 /// 
 Monster_Fish::Monster_Fish(Vector2 position, Direction direction)
 	:Monster(position, direction) {
+	this->isfish = true;
 	this->max_hp = 1;
 	this->atk = 5;
 	this->speed = 300;
@@ -918,13 +919,17 @@ void Monster_Fish::Attack_State(float dt, Player& player) {
 	Attack_Player(dt, player);
 }
 void Monster_Fish::Die_State(float dt, Player& player) {
+	if (isfall) {
+		return;
+	}
 	if (hp <= 0) {
-		m_state = DIE;
+		isfall = true;
+		fall_pos = pos;
 	}
 }
 Rectangle Monster_Fish::Return_Rect() {
 	return {
-		pos.x - 70, pos.y - 200,
+		pos.x - anime_size.x / 2, pos.y - anime_size.y / 2,
 		anime_size.x,
 		anime_size.y
 	};
@@ -932,9 +937,16 @@ Rectangle Monster_Fish::Return_Rect() {
 void Monster_Fish::Attack_Player(float dt, Player& player) {
 	//std::cout << "FISH HIT?" << std::endl;
 	Rectangle player_rect = player.Return_Rect();
+	player_rect.x += 50;
+	player_rect.width -= 100;
+	//DrawRectangleLinesEx(player_rect, 3, YELLOW);
+	
 	Rectangle monster_rect = Return_Rect();
-
-	if (CheckCollisionRecs(player.Return_Rect(), Return_Rect())) {
+	if (m_direc == LEFT) {
+		monster_rect.x += monster_rect.width;
+	}
+	//DrawRectangleLinesEx(monster_rect, 3, YELLOW);
+	if (CheckCollisionRecs(player_rect, monster_rect)) {
 		std::cout << "FISH HIT!" << std::endl;
 		player.Get_Damage(atk);
 		m_state = DIE;
