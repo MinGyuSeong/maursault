@@ -27,7 +27,7 @@ int main()
     Texture2D EndTexture = LoadTexture("edn.png");
     Texture2D EndTextureb = LoadTexture("ednb.png");
     Texture2D BackTexture = LoadTexture("back.png");
-    bool showCredit = true;
+    bool showCredit = false;
     float creditTimer = 0.0f;
 
     bool end = false;
@@ -129,9 +129,11 @@ int main()
             int keyX2 = (WINDOW_WIDTH - buttonTexture.width) / 2;
             int keyY2 = keyY + 265;
 
-            Rectangle startBtn = { (float)keyX, (float)keyY, (float)buttonTexture.width, (float)buttonTexture.height };
-            Rectangle startBtn2 = { (float)keyX2, (float)keyY2, (float)EndTextureb.width, (float)EndTextureb.height };
+            Rectangle startBtn = { (float)keyX + 170, (float)keyY + 150, (float)buttonTexture.width - 430, (float)buttonTexture.height - 340 };
+            Rectangle startBtn2 = { (float)keyX2 + 200, (float)keyY2 + 150, (float)EndTextureb.width - 500, (float)EndTextureb.height - 340 };
             
+
+
             Vector2 mousePos = GetMousePosition();
             bool isClicked = CheckCollisionPointRec(mousePos, startBtn) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
             bool isClicked2 = CheckCollisionPointRec(mousePos, startBtn2) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
@@ -151,7 +153,8 @@ int main()
             DrawTexture(titleTexture, posX, posY, WHITE);
             DrawTexture(buttonTexture, keyX, keyY, WHITE);
             DrawTexture(EndTextureb, keyX2, keyY2, WHITE);  
-
+            //DrawRectangleRec(startBtn, YELLOW);
+            //DrawRectangleRec(startBtn2, RED);
             /*if (showText)
             {
                 DrawTexture(buttonTexture, keyX, keyY, WHITE);

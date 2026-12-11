@@ -216,9 +216,6 @@ void Bomb_Attack::Attack_(Player& player) {
 #pragma endregion
 
 #pragma region Attack_Before
-
-
-
 void Plate_Attack::Attack_Before(Player& player) {
 	float MouseX = GetMouseX();
 
