@@ -102,6 +102,7 @@ int main()
             if(IsKeyPressed(KEY_E)) {
                 end = false;
                 endy = 0;
+                continue;
             }
             BeginDrawing();
             DrawTexture(EndTexture, 0, endy, WHITE);
@@ -111,13 +112,13 @@ int main()
 			if ( endy < EndTexture.height *-1) {
                 end = false;
 				endy = 0;
+
 			}
             continue;
         }
 
         if (isTitle)
         {
-            titleTimer += dt;
 
             int posX = (WINDOW_WIDTH - titleTexture.width) / 2 ;
             int posY = (WINDOW_HEIGHT - titleTexture.height) / 2 - 300;
@@ -134,16 +135,16 @@ int main()
             Vector2 mousePos = GetMousePosition();
             bool isClicked = CheckCollisionPointRec(mousePos, startBtn) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
             bool isClicked2 = CheckCollisionPointRec(mousePos, startBtn2) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+            if (isClicked2)
+            {
+                end = true;
+				continue;
+            }
             if (isClicked)
             {
                 isTitle = false;
-                timer = 0;
             }
-			if (isClicked2)
-			{
-				end = true;
-				timer = 0;
-			}
+
             BeginDrawing();
             ClearBackground({50,50,50,100});
 
