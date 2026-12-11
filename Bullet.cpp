@@ -198,7 +198,7 @@ void Bullet_Push::Move(float dt) {
 		return;
 	}
 
-	DrawRectangle(100, 100, 100, 100, BLACK);
+	//DrawRectangle(100, 100, 100, 100, BLACK);
 	cool += dt;
 }
 

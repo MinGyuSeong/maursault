@@ -1690,9 +1690,15 @@ void Monster_Fly_1::MoveState(float dt, Player& player) {
 	}
 	if (m_direc == RIGHT) {
 		pos.x += speed * dt;
+		if (pos.x > WINDOW_WIDTH + 200) {
+			m_state = DIE;
+		}
 	}
 	else {
 		pos.x -= speed * dt;
+		if (pos.x < -200) {
+			m_state = DIE;
+		}
 	}
 	if (player.Return_Pos().x < pos.x + attack_range &&
 		player.Return_Pos().x > pos.x - attack_range && drop == false) {

@@ -23,11 +23,14 @@ int main()
 	
     Texture2D titleTexture = LoadTexture("./maursault.png");
     Texture2D buttonTexture = LoadTexture("./button.png");
-    Texture2D creditTexture = LoadTexture("./cred.png");
+    Texture2D creditTexture = LoadTexture("./DigiPen_BLACK_1024px.png");
+    Texture2D EndTexture = LoadTexture("edn.png");
+    Texture2D EndTextureb = LoadTexture("ednb.png");
     Texture2D BackTexture = LoadTexture("back.png");
-
     bool showCredit = true;
     float creditTimer = 0.0f;
+
+    bool end = false;
 
     bool isTitle = true;
     float titleTimer = 0.0f;
@@ -42,12 +45,12 @@ int main()
     SetTargetFPS(SET_FrameRate);    
 
     double timer = 0;
-    float nextTime =8;
+    float nextTime =10;
     ////
 	bool is_stop = false;
 	int score = 0;
 	int max_score = 0;
-
+	int endy = 0;
     while (!WindowShouldClose())
     {
 		score = Get_Score();
@@ -80,14 +83,14 @@ int main()
         if (showCredit)
         {
             creditTimer += dt;
-            if (creditTimer >= 2.0f)
+            if (creditTimer >= 3.0f)
             {
                 showCredit = false;
             }
 
             BeginDrawing();
             ClearBackground(WHITE);
-
+            DrawRectangle(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT, { 0,0,0,(unsigned char)(80 * creditTimer) });
             int creditX = (WINDOW_WIDTH - creditTexture.width) / 2;
             int creditY = (WINDOW_HEIGHT - creditTexture.height) / 2;
             DrawTexture(creditTexture, creditX, creditY, WHITE);
@@ -95,33 +98,58 @@ int main()
             EndDrawing();
             continue;
         }
+        if (end) {
+            if(IsKeyPressed(KEY_E)) {
+                end = false;
+                endy = 0;
+            }
+            BeginDrawing();
+            DrawTexture(EndTexture, 0, endy, WHITE);
+            EndDrawing();
+
+            endy-= dt*300;
+			if ( endy < EndTexture.height *-1) {
+                end = false;
+				endy = 0;
+			}
+            continue;
+        }
 
         if (isTitle)
         {
             titleTimer += dt;
 
-            int posX = (WINDOW_WIDTH - titleTexture.width) / 2;
-            int posY = (WINDOW_HEIGHT - titleTexture.height) / 2 - 100;
+            int posX = (WINDOW_WIDTH - titleTexture.width) / 2 ;
+            int posY = (WINDOW_HEIGHT - titleTexture.height) / 2 - 300;
 
             int keyX = (WINDOW_WIDTH - buttonTexture.width) / 2;
-            int keyY = posY + titleTexture.height - 65;
-            Rectangle startBtn = { (float)keyX, (float)keyY, (float)buttonTexture.width, (float)buttonTexture.height };
+            int keyY = posY + titleTexture.height - 165;
 
+            int keyX2 = (WINDOW_WIDTH - buttonTexture.width) / 2;
+            int keyY2 = keyY + 265;
+
+            Rectangle startBtn = { (float)keyX, (float)keyY, (float)buttonTexture.width, (float)buttonTexture.height };
+            Rectangle startBtn2 = { (float)keyX2, (float)keyY2, (float)EndTextureb.width, (float)EndTextureb.height };
             
             Vector2 mousePos = GetMousePosition();
             bool isClicked = CheckCollisionPointRec(mousePos, startBtn) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
-
+            bool isClicked2 = CheckCollisionPointRec(mousePos, startBtn2) && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
             if (isClicked)
             {
                 isTitle = false;
                 timer = 0;
             }
-
+			if (isClicked2)
+			{
+				end = true;
+				timer = 0;
+			}
             BeginDrawing();
-            ClearBackground(WHITE);
+            ClearBackground({50,50,50,100});
 
             DrawTexture(titleTexture, posX, posY, WHITE);
             DrawTexture(buttonTexture, keyX, keyY, WHITE);
+            DrawTexture(EndTextureb, keyX2, keyY2, WHITE);  
 
             /*if (showText)
             {
