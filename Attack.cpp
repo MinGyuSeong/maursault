@@ -146,7 +146,7 @@ void Base_Attack::Attack_(Player& player) {
 	Vector2 pos = { player_pos.x - (100 * direc_int) ,player_pos.y - 120 };
 
 	Vector2 direction = { 1,1 };
-	direction.x = (mouse.x - player_pos.x) / 10 - 10;
+	direction.x = (mouse.x - player_pos.x) / 10 - (10 * direc_int * -1);
 	direction.y = 13;//경로 설정
 	
 	bullets.push_back(new Bullet_Mortar({ pos.x, pos.y }, direction));
