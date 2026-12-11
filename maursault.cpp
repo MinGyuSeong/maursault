@@ -170,7 +170,7 @@ int main()
             timer = 0;
 		}//생성
         if (is_alldie() && nextTime>3.0f) {
-			nextTime = 3.0f;
+			nextTime = 2.0f;
         }
         if (IsKeyPressed(KEY_F2)) {
             ResetAttack();

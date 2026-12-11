@@ -124,10 +124,10 @@ bool is_alldie() {
 }
 
 float spawn_monster() {
-	int random = GetRandomValue(0, 100);
+	int random = GetRandomValue(0, 110);
 
 	// https://hijuworld.tistory.com/52
-	if (random <=1) {
+	if (random <=3) {
 		monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },Direction::RIGHT));
 		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 },Direction::LEFT));
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 },Direction::LEFT));
@@ -144,7 +144,7 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 },Direction::LEFT));
 		monsters.push_back(new Monster_Fly({ 0, WINDOW_HEIGHT / 2 }, Direction::RIGHT));
-		return 5.0f;
+		return 5.8f;
 	}
 	if (random <= 20) {
 		monsters.push_back(new Monster_Golam({ 0, WINDOW_HEIGHT / 2 + 200 },Direction::RIGHT));
@@ -156,21 +156,21 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 },Direction::LEFT));
 		//Sleep(100); // Pause for 1 second
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
-		return 5.0f;
+		return 4.0f;
 	}
 	if (random <= 30) {
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Dog({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
-		return 5.0f;
+		return 4.0f;
 	}
 	if (random <= 40) {
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Wizard({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
-		return 5.0f;
+		return 4.0f;
 	}
 	if (random <= 50) {
 		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
@@ -180,14 +180,14 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
-		return 5.0f;
+		return 4.0f;
 	}
 	if (random <= 60) {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
-		return 5.0f;
+		return 3.0f;
 	}
 	if (random <= 70) {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
@@ -195,17 +195,37 @@ float spawn_monster() {
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
-		return 5.0f;
+		return 4.0f;
 	}
-	if (random <= 70) {
+	if (random <= 80) {
 		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
 		monsters.push_back(new Monster_Wizard({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
 		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
-		return 5.0f;
+		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
+		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
+		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
+		return 4.8f;
 	}
-
+	if (random <= 90) {
+		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
+		monsters.push_back(new Monster_Dog({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
+		monsters.push_back(new Monster_Dog({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
+		monsters.push_back(new Monster_Gundam({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
+		monsters.push_back(new Monster_Fly({ 1980, WINDOW_HEIGHT / 2 }, Direction::LEFT));
+		return 1.0f;
+	}
+	if (random <= 100) {
+		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
+		monsters.push_back(new Monster_Golam({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
+		return 0.5f;
+	}
+	if (random <= 110) {
+		monsters.push_back(new Monster_Dog({ 0, WINDOW_HEIGHT / 2 + 200 }, Direction::RIGHT));
+		monsters.push_back(new Monster_Dog({ 1980, WINDOW_HEIGHT / 2 + 200 }, Direction::LEFT));
+		return 0.5f;
+	}
 	//if (!monster_spawn.empty()) {
 	//	Monster_spawn monster = monster_spawn.back();
 	//	monster_spawn.pop_back();
@@ -216,6 +236,7 @@ float spawn_monster() {
 	//}
 	return 0;
 }
+
 void spawn_monster2() {
 	if (!monster_spawn.empty()) {
 		Monster_spawn monster = monster_spawn.back();
